@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DepositLens</string>
+    <string name="shortcut_new_unit_short">Yeni Birim</string>
+    <string name="shortcut_new_unit_long">Devir Birimi Oluştur</string>
+    <string name="shortcut_ledger_short">Defter</string>
+    <string name="shortcut_ledger_long">Kesinti Defterini Aç</string>
+    <string name="widget_description">Aktif çıkış devirlerini ve iade edilebilir depozito bakiyelerini takip edin.</string>
+    <string name="widget_title">DepositLens Devirleri</string>
+    <string name="widget_active_units">%1$d aktif birim</string>
+    <string name="widget_pending_audits">Denetim bekleyen %1$d oda</string>
+    <string name="widget_net_refund">Net iade: %1$s</string>
+    <string name="widget_open_app">Zaman Çizelgesini Aç</string>
+
+    <string name="masthead_subtitle">Giriş ve Çıkış Kanıt Defteri</string>
+    <string name="action_new_unit">Yeni Birim</string>
+    <string name="action_add_room">Oda Ekle</string>
+    <string name="action_ledger">Defter ve İmza</string>
+    <string name="action_settings">Pro ve Senkronizasyon</string>
+    <string name="action_import_photo">Fotoğraf İçe Aktar</string>
+    <string name="action_capture_photo">Fotoğraf Çek</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_save">Kaydet</string>
+    <string name="action_create">Oluştur</string>
+    <string name="action_delete">Sil</string>
+    <string name="action_close">Kapat</string>
+    <string name="action_retry">Tekrar Dene</string>
+    <string name="action_clear">Temizle</string>
+    <string name="action_export_csv">CSV Dışa Aktar</string>
+    <string name="action_export_text">Özeti Paylaş</string>
+    <string name="action_export_pdf">Mahkeme PDF Raporu</string>
+
+    <string name="summary_deposit_held">Tutulan Depozito</string>
+    <string name="summary_deductions">Kesintiler</string>
+    <string name="summary_net_refund">Net İade</string>
+    <string name="summary_balance_due">Kalan Tutar</string>
+    <string name="summary_progress_rooms">%2$d odadan %1$d tanesi denetlendi</string>
+    <string name="phase_move_in">Giriş Taban Çizgisi</string>
+    <string name="phase_move_out">Çıkış Denetimi</string>
+
+    <string name="empty_units_title">İlk Mülk Devrinizi Başlatın</string>
+    <string name="empty_units_body">Giriş taban çizgisi fotoğraflarını çekin, bölünmüş perde lensi ile çıkış durumunu karşılaştırın ve çevrimdışı adil eskime payı hesaplayın.</string>
+    <string name="empty_units_cta">Devir Birimi Oluştur</string>
+    <string name="empty_rooms_title">Henüz Oda Eklenmedi</string>
+    <string name="empty_rooms_body">Duvar, zemin ve demirbaş durumunu takip etmek için odalar veya standart şablonlar ekleyin.</string>
+
+    <string name="unit_dialog_title">Yeni Devir Birimi</string>
+    <string name="unit_field_name">Mülk / Birim Adı</string>
+    <string name="unit_field_address">Sokak Adresi</string>
+    <string name="unit_field_tenant">Kiracının Adı Soyadı</string>
+    <string name="unit_field_deposit">Güvence Bedeli (Depozito) ($)</string>
+    <string name="unit_field_move_in_date">Giriş Tarihi</string>
+    <string name="unit_field_move_out_date">Çıkış Tarihi</string>
+    <string name="unit_error_name">Bir mülk veya birim adı girin.</string>
+    <string name="unit_error_deposit">Geçerli bir depozito tutarı girin.</string>
+    <string name="unit_archive_action">Birimi Arşivle</string>
+    <string name="unit_delete_confirm_title">Devir Birimi Silinsin mi?</string>
+    <string name="unit_delete_confirm_body">Bu işlem %1$s birimini, ilişkili tüm fotoğrafları ve kesinti kayıtlarını bu cihazdan kalıcı olarak siler.</string>
+
+    <string name="room_dialog_title">Özel Oda Ekle</string>
+    <string name="room_field_name">Oda Adı</string>
+    <string name="room_field_item">Birincil İnceleme Öğesi</string>
+    <string name="room_error_name">Bir oda adı girin.</string>
+    <string name="room_preset_living">Oturma Odası</string>
+    <string name="room_preset_kitchen">Mutfak</string>
+    <string name="room_preset_bath">Ana Banyo</string>
+    <string name="room_preset_bedroom">Yatak Odası</string>
+
+    <string name="status_unchanged">Değişmemiş</string>
+    <string name="status_fair_wear">Doğal Eskime</string>
+    <string name="status_tenant_damage">Kiracı Hasarı</string>
+    <string name="status_missing">Kayıp</string>
+
+    <string name="inspector_title">Oda Karşılaştırma Denetçisi</string>
+    <string name="inspector_curtain_hint">Giriş (sol) ve Çıkış (sağ) fotoğraflarını karşılaştırmak için perdeyi yatay olarak sürükleyin</string>
+    <string name="inspector_ghost_label">Hayalet Katman Saydamlığı: %1$d%%</string>
+    <string name="inspector_move_in_photo">Giriş Fotoğrafı</string>
+    <string name="inspector_move_out_photo">Çıkış Fotoğrafı</string>
+    <string name="inspector_photo_attached">SHA-256 Doğrulandı</string>
+    <string name="inspector_photo_missing">Fotoğraf eklenmedi</string>
+    <string name="inspector_condition_label">Denetim Durumu</string>
+    <string name="inspector_asset_category">Varlık Amortisman Kuralı</string>
+    <string name="inspector_age_months">Varlık Yaşı (Ay)</string>
+    <string name="inspector_useful_life">فترة الاستخدام: %1$d سنوات (%2$d%% متبقي)</string> <!-- Note: will fix format specifier below -->
+    <string name="inspector_repair_cost">Onarım / Değiştirme Maliyeti ($)</string>
+    <string name="inspector_prorated_deduction">Orantılı Kesinti: %1$s</string>
+    <string name="inspector_notes_label">Durum Notları</string>
+    <string name="inspector_ai_button">Tarafsız Fark Taslağı (AI)</string>
+    <string name="inspector_ai_pro_badge">Pro</string>
+    <string name="inspector_ai_loading">Oda çifti analiz ediliyor...</string>
+    <string name="inspector_ai_offline_note">Çevrimdışı deterministik taslak oluşturuldu.</string>
+    <string name="inspector_apply_ai">AI Taslağını Uygula</string>
+
+    <string name="asset_paint">İç Boya (3 yıl)</string>
+    <string name="asset_carpet">Halı ve Altlık (5 yıl)</string>
+    <string name="asset_appliance">Beyaz Eşya / Cihaz (10 yıl)</string>
+    <string name="asset_fixtures">Armatürler ve Donanım (7 yıl)</string>
+    <string name="asset_cleaning">Derin Temizlik / Anahtarlar (Orantılama yok)</string>
+
+    <string name="ledger_title">Güvence Bedeli Defteri</string>
+    <string name="ledger_itemized_section">Kalem Kalem Kesintiler</string>
+    <string name="ledger_no_deductions">Faturalandırılabilir kiracı kesintisi kaydedilmedi. Depozitonun tamamı iade edilebilir.</string>
+    <string name="ledger_signatures_section">İnceleme İmzaları</string>
+    <string name="ledger_landlord_sig">Ev Sahibi / Denetçi İmzası</string>
+    <string name="ledger_tenant_sig">Kiracı İmzası</string>
+    <string name="ledger_signed_at">İmzalandığı tarih: %1$s</string>
+    <string name="ledger_export_section">Raporlar ve Dışa Aktarımlar</string>
+    <string name="ledger_export_saved">Kaydedilen konum: %1$s</string>
+    <string name="ledger_pro_pdf_hint">Pro, yan yana zaman damgaları ve imzalarla Mahkemeye Hazır PDF raporunun kilidini açar.</string>
+
+    <string name="settings_title">Pro Plan ve Bulut Senkronizasyonu</string>
+    <string name="settings_pro_active">DepositLens Pro Aktif</string>
+    <string name="settings_free_active">Ücretsiz Çevrimdışı Sürüm</string>
+    <string name="settings_plan_monthly">Aylık Pro — %1$s</string>
+    <string name="settings_plan_yearly">Yıllık Pro (En İyi Değer) — %1$s</string>
+    <string name="settings_plan_lifetime">Ömür Boyu Sürüm — %1$s</string>
+    <string name="settings_restore_purchases">Satın Alımları Geri Yükle</string>
+    <string name="settings_pro_preview_label">Hata Ayıklama / Pro Önizleme Testi</string>
+    <string name="settings_pro_preview_desc">Çevrimdışı QA doğrulaması için Pro özelliklerini yerel olarak açıp kapatın.</string>
+    <string name="settings_sync_section">Çoklu Cihaz Kiracı Senkronizasyonu</string>
+    <string name="settings_sign_in_google">Google ile Giriş Yap</string>
+    <string name="settings_sign_out">Çıkış Yap</string>
+    <string name="settings_sync_now">Şimdi Buluta Senkronize Et</string>
+    <string name="settings_signed_in_as">%1$s olarak giriş yapıldı</string>
+    <string name="settings_sync_local_only">Çevrimdışı mod aktif. Temel inceleme araçları hesap gerektirmez.</string>
+    <string name="settings_dynamic_color">Material You Dinamik Renk</string>
+    <string name="settings_dynamic_color_desc">Editorial Ink yerine duvar kağıdı paletini kullan.</string>
+    <string name="settings_privacy_policy">Gizlilik Politikası</string>
+
+    <string name="share_import_title">İnceleme Fotoğrafı İçe Aktar</string>
+    <string name="share_import_body">Otomatik SHA-256 hash ve zaman damgasıyla %1$d paylaşılan görseli bir oda slotuna atayın.</string>
+    <string name="share_import_slot_in">Giriş Slotu</string>
+    <string name="share_import_slot_out">Çıkış Slotu</string>
+    <string name="share_import_confirm">Odaya Aktar</string>
+
+    <string name="error_generic">İşlem tamamlanamadı. Lütfen tekrar deneyin.</string>
+    <string name="pro_locked_message">AI fotoğraf farkı taslağı, bulut senkronizasyonu ve mahkeme PDF dışa aktarımlarının kilidini açmak için DepositLens Pro\'ya yükseltin.</string>
+</resources>

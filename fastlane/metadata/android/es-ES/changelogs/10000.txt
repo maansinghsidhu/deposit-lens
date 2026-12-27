@@ -1,0 +1,6 @@
+Lanzamiento inicial de DepositLens v1.0.0:
+• Comparación lado a lado de entrada y salida con cortina dividida
+• Superposición fantasma y marcas de agua SHA-256 automáticas
+• Motor de depreciación por uso normal y registro de deducciones
+• Panel de firmas dual y exportaciones CSV/Texto/PDF
+• Redactor de diferencias Pro por IA y sincronización opcional en la nube

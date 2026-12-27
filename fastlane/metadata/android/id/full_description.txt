@@ -1,0 +1,18 @@
+DepositLens membantu tuan tanah, pengelola properti, dan penyewa mendokumentasikan kondisi sewa saat masuk dan keluar dengan bukti foto berdampingan, prorasi penyusutan keausan wajar, dan laporan potongan deposit jaminan yang jelas.
+
+MENGAPA DEPOSITLENS
+Sebagian besar aplikasi inspeksi properti mengunci laporan dasar di balik kredit per-inspeksi atau daftar periksa kaku yang gagal offline di ruang bawah tanah dan garasi. DepositLens bekerja 100% secara offline tanpa login wajib, ruangan yang dapat disesuaikan, dan matematika penyusutan transparan.
+
+FITUR OFFLINE GRATIS
+• Timeline Perbandingan Berdampingan & Inspektur Ruangan Lembar Bawah
+• Geser Tirai Belah Interaktif & Kanvas Penjajaran Lapisan Bayangan
+• Pembuatan Hash Foto SHA-256 Otomatis & Stempel Watermark Tanggal/Waktu Terlihat
+• Kalkulator Penyusutan Keausan Wajar (Cat 3 thn, Karpet 5 thn, Perlengkapan 7 thn, Alat 10 thn)
+• Panel Tanda Tangan Pemilik & Penyewa di Layar
+• Ekspor CSV Offline (aman spreadsheet) & Ringkasan Teks Biasa
+• Penerima Lembar Berbagi Android & Pintasan Aplikasi Unit Dinamis + Widget Layar Beranda
+
+DEPOSITLENS PRO (PENINGKATAN OPSIONAL)
+• Pembuat Delta Foto AI (Gemini 2.5 Flash) untuk memisahkan keausan wajar dari kerusakan yang dapat diperbaiki dalam bahasa netral
+• Laporan Kondisi PDF Berdampingan Siap Pengadilan dengan stempel waktu, hash, dan tanda tangan
+• Masuk Google Opsional & Sinkronisasi Cloud Multi-Perangkat di perangkat tuan tanah dan pengelola

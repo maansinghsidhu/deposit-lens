@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DepositLens</string>
+    <string name="shortcut_new_unit_short">New Unit</string>
+    <string name="shortcut_new_unit_long">Create Turnover Unit</string>
+    <string name="shortcut_ledger_short">Ledger</string>
+    <string name="shortcut_ledger_long">Open Deduction Ledger</string>
+    <string name="widget_description">Track active move-out turnovers and refundable deposit balances.</string>
+    <string name="widget_title">DepositLens Turnovers</string>
+    <string name="widget_active_units">%1$d active units</string>
+    <string name="widget_pending_audits">%1$d rooms pending audit</string>
+    <string name="widget_net_refund">Net refund: %1$s</string>
+    <string name="widget_open_app">Open Timeline</string>
+
+    <string name="masthead_subtitle">Move-In vs Move-Out Proof Ledger</string>
+    <string name="action_new_unit">New Unit</string>
+    <string name="action_add_room">Add Room</string>
+    <string name="action_ledger">Ledger &amp; Sign</string>
+    <string name="action_settings">Pro &amp; Sync</string>
+    <string name="action_import_photo">Import Photo</string>
+    <string name="action_capture_photo">Take Photo</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_save">Save</string>
+    <string name="action_create">Create</string>
+    <string name="action_delete">Delete</string>
+    <string name="action_close">Close</string>
+    <string name="action_retry">Retry</string>
+    <string name="action_clear">Clear</string>
+    <string name="action_export_csv">Export CSV</string>
+    <string name="action_export_text">Share Summary</string>
+    <string name="action_export_pdf">Court PDF Report</string>
+
+    <string name="summary_deposit_held">Deposit Held</string>
+    <string name="summary_deductions">Deductions</string>
+    <string name="summary_net_refund">Net Refund</string>
+    <string name="summary_balance_due">Balance Due</string>
+    <string name="summary_progress_rooms">%1$d of %2$d rooms audited</string>
+    <string name="phase_move_in">Move-In Baseline</string>
+    <string name="phase_move_out">Move-Out Audit</string>
+
+    <string name="empty_units_title">Start Your First Property Turnover</string>
+    <string name="empty_units_body">Capture move-in baseline photos, compare exit condition with the split-curtain lens, and calculate fair wear depreciation offline.</string>
+    <string name="empty_units_cta">Create Turnover Unit</string>
+    <string name="empty_rooms_title">No Rooms Added Yet</string>
+    <string name="empty_rooms_body">Add rooms or standard templates to track wall, floor, and appliance condition.</string>
+
+    <string name="unit_dialog_title">New Turnover Unit</string>
+    <string name="unit_field_name">Property / Unit Name</string>
+    <string name="unit_field_address">Street Address</string>
+    <string name="unit_field_tenant">Tenant Full Name</string>
+    <string name="unit_field_deposit">Security Deposit ($)</string>
+    <string name="unit_field_move_in_date">Move-In Date</string>
+    <string name="unit_field_move_out_date">Move-Out Date</string>
+    <string name="unit_error_name">Enter a property or unit name.</string>
+    <string name="unit_error_deposit">Enter a valid deposit amount.</string>
+    <string name="unit_archive_action">Archive Unit</string>
+    <string name="unit_delete_confirm_title">Delete Turnover Unit?</string>
+    <string name="unit_delete_confirm_body">This permanently removes %1$s, all paired photos, and deduction records on this device.</string>
+
+    <string name="room_dialog_title">Add Custom Room</string>
+    <string name="room_field_name">Room Name</string>
+    <string name="room_field_item">Primary Inspection Item</string>
+    <string name="room_error_name">Enter a room name.</string>
+    <string name="room_preset_living">Living Room</string>
+    <string name="room_preset_kitchen">Kitchen</string>
+    <string name="room_preset_bath">Primary Bath</string>
+    <string name="room_preset_bedroom">Bedroom</string>
+
+    <string name="status_unchanged">Unchanged</string>
+    <string name="status_fair_wear">Fair Wear</string>
+    <string name="status_tenant_damage">Tenant Damage</string>
+    <string name="status_missing">Missing</string>
+
+    <string name="inspector_title">Room Diff Inspector</string>
+    <string name="inspector_curtain_hint">Drag curtain horizontally to compare Move-In (left) vs Move-Out (right)</string>
+    <string name="inspector_ghost_label">Ghost Overlay Opacity: %1$d%%</string>
+    <string name="inspector_move_in_photo">Move-In Photo</string>
+    <string name="inspector_move_out_photo">Move-Out Photo</string>
+    <string name="inspector_photo_attached">Verified SHA-256</string>
+    <string name="inspector_photo_missing">No photo attached</string>
+    <string name="inspector_condition_label">Audit Condition</string>
+    <string name="inspector_asset_category">Depreciation Asset Rule</string>
+    <string name="inspector_age_months">Asset Age (Months)</string>
+    <string name="inspector_useful_life">Useful Life: %1$d yrs (%2$d%% remaining)</string>
+    <string name="inspector_repair_cost">Repair / Replacement Cost ($)</string>
+    <string name="inspector_prorated_deduction">Prorated Deduction: %1$s</string>
+    <string name="inspector_notes_label">Condition Notes</string>
+    <string name="inspector_ai_button">Draft Neutral Delta (AI)</string>
+    <string name="inspector_ai_pro_badge">Pro</string>
+    <string name="inspector_ai_loading">Analyzing room pair...</string>
+    <string name="inspector_ai_offline_note">Offline deterministic draft generated.</string>
+    <string name="inspector_apply_ai">Apply AI Draft</string>
+
+    <string name="asset_paint">Interior Paint (3 yr)</string>
+    <string name="asset_carpet">Carpet &amp; Pad (5 yr)</string>
+    <string name="asset_appliance">Appliance (10 yr)</string>
+    <string name="asset_fixtures">Fixtures &amp; Hardware (7 yr)</string>
+    <string name="asset_cleaning">Deep Cleaning / Keys (No proration)</string>
+
+    <string name="ledger_title">Security Deposit Ledger</string>
+    <string name="ledger_itemized_section">Itemized Deductions</string>
+    <string name="ledger_no_deductions">No chargeable tenant deductions recorded. Full deposit refundable.</string>
+    <string name="ledger_signatures_section">Walkthrough Sign-Off</string>
+    <string name="ledger_landlord_sig">Landlord / Inspector Signature</string>
+    <string name="ledger_tenant_sig">Tenant Signature</string>
+    <string name="ledger_signed_at">Signed %1$s</string>
+    <string name="ledger_export_section">Reports &amp; Exports</string>
+    <string name="ledger_export_saved">Saved to %1$s</string>
+    <string name="ledger_pro_pdf_hint">Pro unlocks Court-Ready PDF with side-by-side timestamps &amp; signatures.</string>
+
+    <string name="settings_title">Pro Plan &amp; Cloud Sync</string>
+    <string name="settings_pro_active">DepositLens Pro Active</string>
+    <string name="settings_free_active">Free Offline Tier</string>
+    <string name="settings_plan_monthly">Monthly Pro — %1$s</string>
+    <string name="settings_plan_yearly">Annual Pro (Best Value) — %1$s</string>
+    <string name="settings_plan_lifetime">Lifetime Unlock — %1$s</string>
+    <string name="settings_restore_purchases">Restore Purchases</string>
+    <string name="settings_pro_preview_label">Debug / Test Pro Preview</string>
+    <string name="settings_pro_preview_desc">Toggle Pro features locally for offline QA verification.</string>
+    <string name="settings_sync_section">Multi-Device Tenant Sync</string>
+    <string name="settings_sign_in_google">Sign In with Google</string>
+    <string name="settings_sign_out">Sign Out</string>
+    <string name="settings_sync_now">Sync to Cloud Now</string>
+    <string name="settings_signed_in_as">Signed in as %1$s</string>
+    <string name="settings_sync_local_only">Offline mode active. Core inspection tools need no account.</string>
+    <string name="settings_dynamic_color">Material You Dynamic Color</string>
+    <string name="settings_dynamic_color_desc">Use wallpaper palette instead of Editorial Ink.</string>
+    <string name="settings_privacy_policy">Privacy Policy</string>
+
+    <string name="share_import_title">Import Walkthrough Photo</string>
+    <string name="share_import_body">Assign %1$d shared image(s) to a room slot with automatic SHA-256 hash &amp; timestamp.</string>
+    <string name="share_import_slot_in">Move-In Slot</string>
+    <string name="share_import_slot_out">Move-Out Slot</string>
+    <string name="share_import_confirm">Import to Room</string>
+
+    <string name="error_generic">Unable to complete action. Please retry.</string>
+    <string name="pro_locked_message">Upgrade to DepositLens Pro to unlock AI photo delta drafting, Cloud Sync, and Court PDF exports.</string>
+</resources>

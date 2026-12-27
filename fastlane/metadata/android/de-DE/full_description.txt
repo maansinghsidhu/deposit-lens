@@ -1,0 +1,15 @@
+DepositLens hilft Vermietern, Verwaltern und Mietern, den Wohnungszustand bei Einzug und Auszug mit Foto-Nachweisen, normaler Abnutzung und klaren Kautionsabrechnungen zu dokumentieren.
+
+KOSTENLOSE FUNKTIONEN:
+• Seite-an-Seite Vergleich und Raum-Inspektor
+• Geteilter Schieberegler und Geister-Überlagerung für genaue Ausrichtung
+• Automatischer SHA-256 Foto-Hash und Zeitstempel
+• Abschreibungsrechner für normale Abnutzung (Anstrich 3 J., Teppich 5 J., Geräte 10 J.)
+• Unterschriftenfeld für Vermieter und Mieter auf dem Bildschirm
+• Offline CSV- und Text-Zusammenfassungsexporte
+• Android App-Verknüpfungen und Startbildschirm-Widget
+
+DEPOSITLENS PRO:
+• KI-Foto-Delta-Entwurf (Gemini Flash) zur Trennung von Abnutzung und Schaden
+• Gerichtsfester PDF-Bericht mit Zeitstempeln und Unterschriften
+• Optionaler Cloud-Sync mit Google

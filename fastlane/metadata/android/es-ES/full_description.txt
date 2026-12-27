@@ -1,0 +1,15 @@
+DepositLens ayuda a propietarios, administradores e inquilinos a documentar el estado de alquiler al entrar y salir con pruebas fotográficas lado a lado, cálculo de depreciación por uso justo y registros claros de deducción de depósito de garantía.
+
+FUNCIONES GRATUITAS:
+• Cronograma de diferencias lado a lado e inspector de habitaciones
+• Deslizador de cortina dividida y alineación por superposición fantasma
+• Hash SHA-256 automático y sello de fecha visible en fotos
+• Calculadora de depreciación por uso normal (pintura 3 años, alfombra 5 años, electrodomésticos 10 años)
+• Panel de firma en pantalla para propietario e inquilino
+• Exportación offline de CSV y resúmenes de texto
+• Atajos dinámicos de Android y widget de pantalla de inicio
+
+DEPOSITLENS PRO:
+• Redactor de delta fotográfico por IA (Gemini Flash) para separar desgaste y daños reales
+• Informe PDF judicial lado a lado con marcas de tiempo y firmas
+• Sincronización opcional en la nube con Google

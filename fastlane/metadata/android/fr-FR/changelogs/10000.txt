@@ -1,0 +1,6 @@
+Version initiale de DepositLens v1.0.0 :
+• Comparaison d\'état des lieux entrée vs sortie avec curseur divisé
+• Superposition fantôme et horodatage SHA-256 automatique
+• Moteur de décote pour usure normale et registre de déductions
+• Double écran de signature et exports CSV/Texte/PDF
+• Rédaction de deltas IA Pro et synchronisation Cloud optionnelle
