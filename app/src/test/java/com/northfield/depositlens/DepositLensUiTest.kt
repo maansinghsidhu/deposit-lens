@@ -14,10 +14,8 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
-import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
-@Config(qualifiers = "w412dp-h915dp")
 class DepositLensUiTest {
 
     @get:Rule
@@ -30,9 +28,9 @@ class DepositLensUiTest {
         }
         composeRule.onNodeWithTag("btn_empty_create_unit").performClick()
 
-        composeRule.onNodeWithTag("input_unit_name").performTextInput("Unit 3A - Maple Lofts")
-        composeRule.onNodeWithTag("input_unit_tenant").performTextInput("Sam Rivera")
-        composeRule.onNodeWithTag("input_unit_deposit").performTextReplacement("2000")
+        composeRule.onNodeWithTag("input_unit_name").performScrollTo().performTextInput("Unit 3A - Maple Lofts")
+        composeRule.onNodeWithTag("input_unit_tenant").performScrollTo().performTextInput("Sam Rivera")
+        composeRule.onNodeWithTag("input_unit_deposit").performScrollTo().performTextReplacement("2000")
         composeRule.onNodeWithTag("btn_confirm_create_unit").performClick()
 
         composeRule.waitUntil(timeoutMillis = 10_000) {
