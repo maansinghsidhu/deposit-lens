@@ -52,6 +52,24 @@ import java.util.Date
 import java.util.Locale
 import java.util.UUID
 
+data class CreateUnitRequest(
+    val unitName: String,
+    val address: String,
+    val tenantName: String,
+    val depositDollars: Double,
+    val moveInDate: String,
+    val moveOutDate: String,
+)
+
+data class RoomAuditUpdate(
+    val roomId: String,
+    val condition: AuditCondition,
+    val category: AssetCategory,
+    val ageMonths: Int,
+    val repairCostCents: Long,
+    val notes: String,
+)
+
 data class DepositLensUiState(
     val units: List<TurnoverUnit> = emptyList(),
     val activeUnit: TurnoverUnit? = null,
@@ -208,25 +226,18 @@ class DepositLensViewModel @JvmOverloads constructor(
         }
     }
 
-    fun createUnit(
-        unitName: String,
-        address: String,
-        tenantName: String,
-        depositDollars: Double,
-        moveInDate: String,
-        moveOutDate: String,
-    ) {
+    fun createUnit(request: CreateUnitRequest) {
         viewModelScope.launch(Dispatchers.IO) {
             val now = System.currentTimeMillis()
             val unitId = UUID.randomUUID().toString()
             val unit = TurnoverUnit(
                 id = unitId,
-                unitName = unitName.trim(),
-                address = address.trim(),
-                tenantName = tenantName.trim(),
-                depositHeldCents = (depositDollars * 100.0).toLong().coerceAtLeast(0L),
-                moveInDate = moveInDate.trim().ifBlank { todayIso() },
-                moveOutDate = moveOutDate.trim().ifBlank { todayIso() },
+                unitName = request.unitName.trim(),
+                address = request.address.trim(),
+                tenantName = request.tenantName.trim(),
+                depositHeldCents = (request.depositDollars * 100.0).toLong().coerceAtLeast(0L),
+                moveInDate = request.moveInDate.trim().ifBlank { todayIso() },
+                moveOutDate = request.moveOutDate.trim().ifBlank { todayIso() },
                 createdAtEpochMs = now,
                 updatedAtEpochMs = now,
             )
@@ -315,22 +326,15 @@ class DepositLensViewModel @JvmOverloads constructor(
         aiDraftState.value = null
     }
 
-    fun updateRoomAudit(
-        roomId: String,
-        condition: AuditCondition,
-        category: AssetCategory,
-        ageMonths: Int,
-        repairCostCents: Long,
-        notes: String,
-    ) {
-        val existing = uiState.value.rooms.firstOrNull { it.id == roomId } ?: return
+    fun updateRoomAudit(update: RoomAuditUpdate) {
+        val existing = uiState.value.rooms.firstOrNull { it.id == update.roomId } ?: return
         viewModelScope.launch(Dispatchers.IO) {
             val updated = existing.copy(
-                condition = condition,
-                assetCategory = category,
-                assetAgeMonths = ageMonths.coerceAtLeast(0),
-                repairCostCents = repairCostCents.coerceAtLeast(0L),
-                notes = notes,
+                condition = update.condition,
+                assetCategory = update.category,
+                assetAgeMonths = update.ageMonths.coerceAtLeast(0),
+                repairCostCents = update.repairCostCents.coerceAtLeast(0L),
+                notes = update.notes,
                 isAudited = true,
                 updatedAtEpochMs = System.currentTimeMillis(),
             )
@@ -455,27 +459,31 @@ class DepositLensViewModel @JvmOverloads constructor(
 
     fun exportCourtPdfReport() {
         val state = uiState.value
+        val unit = state.activeUnit
+        val summary = state.ledgerSummary
         if (state.effectiveTier != AppTier.PRO) {
             statusBannerState.value = "PRO_LOCKED"
-            return
-        }
-        val unit = state.activeUnit ?: return
-        val summary = state.ledgerSummary ?: return
-        viewModelScope.launch {
-            pdfExporter.writeCourtPdfReport(unit, summary, state.rooms, state.signature)
-                .onSuccess { file ->
-                    lastExportedFileState.value = file
-                    statusBannerState.value = file.name
-                }
-                .onFailure { statusBannerState.value = it.message }
+        } else if (unit != null && summary != null) {
+            viewModelScope.launch {
+                pdfExporter.writeCourtPdfReport(unit, summary, state.rooms, state.signature)
+                    .onSuccess { file ->
+                        lastExportedFileState.value = file
+                        statusBannerState.value = file.name
+                    }
+                    .onFailure { statusBannerState.value = it.message }
+            }
         }
     }
 
     fun buildPlainTextSummary(): String? {
         val state = uiState.value
-        val unit = state.activeUnit ?: return null
-        val summary = state.ledgerSummary ?: return null
-        return CsvSanitizer.exportSummaryText(unit, summary, state.signature)
+        val unit = state.activeUnit
+        val summary = state.ledgerSummary
+        return if (unit != null && summary != null) {
+            CsvSanitizer.exportSummaryText(unit, summary, state.signature)
+        } else {
+            null
+        }
     }
 
     fun setDynamicColorEnabled(enabled: Boolean) {

@@ -204,8 +204,8 @@ private fun TimelineOverlaysHost(
     if (showCreateUnitDialog) {
         CreateUnitDialog(
             onDismiss = onCloseCreateUnit,
-            onCreate = { name, addr, tenant, deposit, moveIn, moveOut ->
-                viewModel.createUnit(name, addr, tenant, deposit, moveIn, moveOut)
+            onCreate = { request ->
+                viewModel.createUnit(request)
                 onCloseCreateUnit()
             },
         )
@@ -243,7 +243,12 @@ private fun TimelineOverlaysHost(
         )
     }
     uiState.selectedRoom?.let { room ->
-        RoomInspectorSheet(room = room, uiState = uiState, viewModel = viewModel, onDismiss = viewModel::closeRoomInspector)
+        RoomInspectorSheet(
+            room = room,
+            uiState = uiState,
+            viewModel = viewModel,
+            onDismiss = viewModel::closeRoomInspector,
+        )
     }
     if (showLedgerSheet && uiState.activeUnit != null && uiState.ledgerSummary != null) {
         LedgerSignOffSheet(

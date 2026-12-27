@@ -111,9 +111,9 @@
     <string name="settings_title">Proプラン &amp; クラウド同期</string>
     <string name="settings_pro_active">DepositLens Pro アクティブ</string>
     <string name="settings_free_active">無料オフラインプラン</string>
-    <string name="settings_plan_monthly">月額Pro â€” %1$s</string>
-    <string name="settings_plan_yearly">年額Pro (ベストバリュー) â€” %1$s</string>
-    <string name="settings_plan_lifetime">買い切り版 â€” %1$s</string>
+    <string name="settings_plan_monthly">月額Pro — %1$s</string>
+    <string name="settings_plan_yearly">年額Pro (ベストバリュー) — %1$s</string>
+    <string name="settings_plan_lifetime">買い切り版 — %1$s</string>
     <string name="settings_restore_purchases">購入履歴を復元</string>
     <string name="settings_pro_preview_label">デバッグ / Proプレビューテスト</string>
     <string name="settings_pro_preview_desc">オフラインQA検証用にローカルでPro機能を切り替えます。</string>

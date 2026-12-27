@@ -95,15 +95,18 @@ class RoomDeltaAnalyzer(private val context: Context) {
         }
         val summary = when (recommended) {
             AuditCondition.UNCHANGED ->
-                "${room.roomName} (${room.itemTitle}) matches move-in baseline documentation with no observable damage."
+                "${room.roomName} (${room.itemTitle}) matches move-in baseline with no observable damage."
             AuditCondition.FAIR_WEAR ->
-                "${room.roomName} (${room.itemTitle}) exhibits surface aging consistent with normal residential use ($lifePercent% asset life remaining)."
+                "${room.roomName} (${room.itemTitle}) shows normal residential wear " +
+                    "($lifePercent% asset life remaining)."
             AuditCondition.TENANT_DAMAGE ->
-                "${room.roomName} (${room.itemTitle}) shows localized damage beyond normal wear; prorated at $lifePercent% remaining useful life."
+                "${room.roomName} (${room.itemTitle}) shows localized damage beyond normal wear; " +
+                    "prorated at $lifePercent% remaining life."
             AuditCondition.MISSING ->
                 "${room.roomName} (${room.itemTitle}) documented at move-in is absent at move-out audit."
         }
-        val rationale = "Evaluated against ${room.assetCategory.usefulLifeYears}-year useful life schedule at ${room.assetAgeMonths} months."
+        val rationale = "Evaluated against ${room.assetCategory.usefulLifeYears}-year useful life " +
+            "schedule at ${room.assetAgeMonths} months."
         return AiDeltaAnalysis(
             recommendedCondition = recommended.name,
             neutralSummary = summary,

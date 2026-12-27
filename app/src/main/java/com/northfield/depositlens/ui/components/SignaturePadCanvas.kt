@@ -49,8 +49,6 @@ fun SignaturePadCanvas(
 ) {
     val strokes = remember { mutableStateListOf<List<Offset>>() }
     var activeStroke by remember { mutableStateOf<List<Offset>>(emptyList()) }
-    val inkColor = MaterialTheme.colorScheme.primary
-    val baselineColor = MaterialTheme.colorScheme.outline
 
     Column(
         modifier = modifier
@@ -64,11 +62,7 @@ fun SignaturePadCanvas(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(
-                text = title,
-                style = MaterialTheme.typography.titleMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
+            Text(title, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurface)
             if (signedAt != null) {
                 Text(
                     text = stringResource(R.string.ledger_signed_at, signedAt),
@@ -78,72 +72,19 @@ fun SignaturePadCanvas(
             }
         }
 
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 8.dp)
-                .height(110.dp)
-                .clip(RoundedCornerShape(8.dp))
-                .background(MaterialTheme.colorScheme.surface)
-                .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(8.dp))
-                .testTag(canvasTestTag),
-        ) {
-            Canvas(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .pointerInput(Unit) {
-                        detectDragGestures(
-                            onDragStart = { start ->
-                                activeStroke = listOf(start)
-                            },
-                            onDrag = { change, _ ->
-                                change.consume()
-                                activeStroke = activeStroke + change.position
-                            },
-                            onDragEnd = {
-                                if (activeStroke.size > 1) {
-                                    strokes.add(activeStroke)
-                                }
-                                activeStroke = emptyList()
-                            },
-                        )
-                    },
-            ) {
-                // Baseline guide
-                drawLine(
-                    color = baselineColor.copy(alpha = 0.6f),
-                    start = Offset(16.dp.toPx(), size.height * 0.78f),
-                    end = Offset(size.width - 16.dp.toPx(), size.height * 0.78f),
-                    strokeWidth = 1.dp.toPx(),
-                )
+        SignatureDrawingBox(
+            strokes = strokes,
+            activeStroke = activeStroke,
+            canvasTestTag = canvasTestTag,
+            onDragStart = { activeStroke = listOf(it) },
+            onDrag = { activeStroke = activeStroke + it },
+            onDragEnd = {
+                if (activeStroke.size > 1) strokes.add(activeStroke)
+                activeStroke = emptyList()
+            },
+        )
 
-                val allStrokes = strokes + listOf(activeStroke)
-                allStrokes.forEach { pts ->
-                    if (pts.size > 1) {
-                        val path = Path().apply {
-                            moveTo(pts.first().x, pts.first().y)
-                            pts.drop(1).forEach { pt -> lineTo(pt.x, pt.y) }
-                        }
-                        drawPath(
-                            path = path,
-                            color = inkColor,
-                            style = Stroke(
-                                width = 3.dp.toPx(),
-                                cap = StrokeCap.Round,
-                                join = StrokeJoin.Round,
-                            ),
-                        )
-                    }
-                }
-            }
-        }
-
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 4.dp),
-            horizontalArrangement = Arrangement.End,
-        ) {
+        Row(modifier = Modifier.fillMaxWidth().padding(top = 4.dp), horizontalArrangement = Arrangement.End) {
             TextButton(
                 onClick = {
                     strokes.clear()
@@ -152,7 +93,7 @@ fun SignaturePadCanvas(
                 },
                 modifier = Modifier.testTag(clearButtonTestTag),
             ) {
-                Text(text = stringResource(R.string.action_clear))
+                Text(stringResource(R.string.action_clear))
             }
             TextButton(
                 onClick = {
@@ -167,7 +108,66 @@ fun SignaturePadCanvas(
                 },
                 modifier = Modifier.testTag(saveButtonTestTag),
             ) {
-                Text(text = stringResource(R.string.action_save))
+                Text(stringResource(R.string.action_save))
+            }
+        }
+    }
+}
+
+@Composable
+private fun SignatureDrawingBox(
+    strokes: List<List<Offset>>,
+    activeStroke: List<Offset>,
+    canvasTestTag: String,
+    onDragStart: (Offset) -> Unit,
+    onDrag: (Offset) -> Unit,
+    onDragEnd: () -> Unit,
+) {
+    val inkColor = MaterialTheme.colorScheme.primary
+    val baselineColor = MaterialTheme.colorScheme.outline
+
+    Box(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 8.dp)
+            .height(110.dp)
+            .clip(RoundedCornerShape(8.dp))
+            .background(MaterialTheme.colorScheme.surface)
+            .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(8.dp))
+            .testTag(canvasTestTag),
+    ) {
+        Canvas(
+            modifier = Modifier
+                .fillMaxSize()
+                .pointerInput(Unit) {
+                    detectDragGestures(
+                        onDragStart = onDragStart,
+                        onDrag = { change, _ ->
+                            change.consume()
+                            onDrag(change.position)
+                        },
+                        onDragEnd = onDragEnd,
+                    )
+                },
+        ) {
+            drawLine(
+                color = baselineColor.copy(alpha = 0.6f),
+                start = Offset(16.dp.toPx(), size.height * 0.78f),
+                end = Offset(size.width - 16.dp.toPx(), size.height * 0.78f),
+                strokeWidth = 1.dp.toPx(),
+            )
+            (strokes + listOf(activeStroke)).forEach { pts ->
+                if (pts.size > 1) {
+                    val path = Path().apply {
+                        moveTo(pts.first().x, pts.first().y)
+                        pts.drop(1).forEach { pt -> lineTo(pt.x, pt.y) }
+                    }
+                    drawPath(
+                        path = path,
+                        color = inkColor,
+                        style = Stroke(width = 3.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round),
+                    )
+                }
             }
         }
     }

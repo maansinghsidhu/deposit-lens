@@ -111,9 +111,9 @@
     <string name="settings_title">Pro 플랜 &amp; 클라우드 동기화</string>
     <string name="settings_pro_active">DepositLens Pro 활성화됨</string>
     <string name="settings_free_active">무료 오프라인 티어</string>
-    <string name="settings_plan_monthly">월간 Pro â€” %1$s</string>
-    <string name="settings_plan_yearly">연간 Pro (최고 가성비) â€” %1$s</string>
-    <string name="settings_plan_lifetime">평생 이용권 â€” %1$s</string>
+    <string name="settings_plan_monthly">월간 Pro — %1$s</string>
+    <string name="settings_plan_yearly">연간 Pro (최고 가성비) — %1$s</string>
+    <string name="settings_plan_lifetime">평생 이용권 — %1$s</string>
     <string name="settings_restore_purchases">구매 내역 복원</string>
     <string name="settings_pro_preview_label">디버그 / Pro 미리보기 테스트</string>
     <string name="settings_pro_preview_desc">오프라인 QA 검증을 위해 로컬에서 Pro 기능을 토글합니다.</string>

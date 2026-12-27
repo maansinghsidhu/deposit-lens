@@ -65,6 +65,7 @@ import com.northfield.depositlens.domain.PhotoSlot
 import com.northfield.depositlens.domain.RoomComparison
 import com.northfield.depositlens.ui.DepositLensUiState
 import com.northfield.depositlens.ui.DepositLensViewModel
+import com.northfield.depositlens.ui.RoomAuditUpdate
 import com.northfield.depositlens.ui.components.CompareCurtainCanvas
 import kotlin.math.roundToInt
 
@@ -171,7 +172,16 @@ fun RoomInspectorSheet(
             InspectorFooterActions(
                 onDismiss = onDismiss,
                 onSave = {
-                    viewModel.updateRoomAudit(room.id, condition, category, parsedAge, parsedRepairCents, notes)
+                    viewModel.updateRoomAudit(
+                        RoomAuditUpdate(
+                            roomId = room.id,
+                            condition = condition,
+                            category = category,
+                            ageMonths = parsedAge,
+                            repairCostCents = parsedRepairCents,
+                            notes = notes,
+                        ),
+                    )
                     onDismiss()
                 },
             )
@@ -412,7 +422,10 @@ private fun AiDeltaSection(
                 }
             }
             if (isLoading) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
                     CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
                     Text(stringResource(R.string.inspector_ai_loading), style = MaterialTheme.typography.bodyMedium)
                 }

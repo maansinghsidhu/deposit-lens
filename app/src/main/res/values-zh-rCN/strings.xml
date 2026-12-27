@@ -111,9 +111,9 @@
     <string name="settings_title">Pro 会员与云同步</string>
     <string name="settings_pro_active">DepositLens Pro 已激活</string>
     <string name="settings_free_active">免费离线版</string>
-    <string name="settings_plan_monthly">Pro 月付 â€” %1$s</string>
-    <string name="settings_plan_yearly">Pro 年付 (最具性价比) â€” %1$s</string>
-    <string name="settings_plan_lifetime">永久买断 â€” %1$s</string>
+    <string name="settings_plan_monthly">Pro 月付 — %1$s</string>
+    <string name="settings_plan_yearly">Pro 年付 (最具性价比) — %1$s</string>
+    <string name="settings_plan_lifetime">永久买断 — %1$s</string>
     <string name="settings_restore_purchases">恢复购买</string>
     <string name="settings_pro_preview_label">调试 / Pro 预览测试</string>
     <string name="settings_pro_preview_desc">在本地切换 Pro 功能以进行离线 QA 验证。</string>

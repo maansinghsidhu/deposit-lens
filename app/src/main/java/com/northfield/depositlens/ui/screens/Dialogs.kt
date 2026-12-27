@@ -37,6 +37,7 @@ import com.northfield.depositlens.domain.AssetCategory
 import com.northfield.depositlens.domain.PhotoSlot
 import com.northfield.depositlens.domain.RoomComparison
 import com.northfield.depositlens.domain.TurnoverUnit
+import com.northfield.depositlens.ui.CreateUnitRequest
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -44,7 +45,7 @@ import java.util.Locale
 @Composable
 fun CreateUnitDialog(
     onDismiss: () -> Unit,
-    onCreate: (String, String, String, Double, String, String) -> Unit,
+    onCreate: (CreateUnitRequest) -> Unit,
 ) {
     val today = remember { SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date()) }
     var unitName by remember { mutableStateOf("") }
@@ -54,94 +55,35 @@ fun CreateUnitDialog(
     var moveInDate by remember { mutableStateOf(today) }
     var moveOutDate by remember { mutableStateOf(today) }
     var errorMessage by remember { mutableStateOf<String?>(null) }
-
     val nameRequiredError = stringResource(R.string.unit_error_name)
     val depositError = stringResource(R.string.unit_error_deposit)
 
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.semantics { testTagsAsResourceId = true },
-        title = {
-            Text(
-                text = stringResource(R.string.unit_dialog_title),
-                style = MaterialTheme.typography.headlineMedium,
-            )
-        },
+        title = { Text(stringResource(R.string.unit_dialog_title), style = MaterialTheme.typography.headlineMedium) },
         text = {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
-                    .semantics { testTagsAsResourceId = true },
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                OutlinedTextField(
-                    value = unitName,
-                    onValueChange = {
-                        unitName = it
-                        errorMessage = null
-                    },
-                    label = { Text(stringResource(R.string.unit_field_name)) },
-                    singleLine = true,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("input_unit_name"),
-                )
-                OutlinedTextField(
-                    value = address,
-                    onValueChange = { address = it },
-                    label = { Text(stringResource(R.string.unit_field_address)) },
-                    singleLine = true,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("input_unit_address"),
-                )
-                OutlinedTextField(
-                    value = tenantName,
-                    onValueChange = { tenantName = it },
-                    label = { Text(stringResource(R.string.unit_field_tenant)) },
-                    singleLine = true,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("input_unit_tenant"),
-                )
-                OutlinedTextField(
-                    value = depositText,
-                    onValueChange = {
-                        depositText = it
-                        errorMessage = null
-                    },
-                    label = { Text(stringResource(R.string.unit_field_deposit)) },
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    singleLine = true,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("input_unit_deposit"),
-                )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(
-                        value = moveInDate,
-                        onValueChange = { moveInDate = it },
-                        label = { Text(stringResource(R.string.unit_field_move_in_date)) },
-                        singleLine = true,
-                        modifier = Modifier.weight(1f),
-                    )
-                    OutlinedTextField(
-                        value = moveOutDate,
-                        onValueChange = { moveOutDate = it },
-                        label = { Text(stringResource(R.string.unit_field_move_out_date)) },
-                        singleLine = true,
-                        modifier = Modifier.weight(1f),
-                    )
-                }
-                if (errorMessage != null) {
-                    Text(
-                        text = errorMessage.orEmpty(),
-                        color = MaterialTheme.colorScheme.error,
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                }
-            }
+            UnitDialogFields(
+                unitName = unitName,
+                address = address,
+                tenantName = tenantName,
+                depositText = depositText,
+                moveInDate = moveInDate,
+                moveOutDate = moveOutDate,
+                errorMessage = errorMessage,
+                onUnitNameChange = {
+                    unitName = it
+                    errorMessage = null
+                },
+                onAddressChange = { address = it },
+                onTenantChange = { tenantName = it },
+                onDepositChange = {
+                    depositText = it
+                    errorMessage = null
+                },
+                onMoveInChange = { moveInDate = it },
+                onMoveOutChange = { moveOutDate = it },
+            )
         },
         confirmButton = {
             Button(
@@ -151,12 +93,7 @@ fun CreateUnitDialog(
                         unitName.isBlank() -> errorMessage = nameRequiredError
                         parsedDeposit == null || parsedDeposit < 0.0 -> errorMessage = depositError
                         else -> onCreate(
-                            unitName,
-                            address,
-                            tenantName,
-                            parsedDeposit,
-                            moveInDate,
-                            moveOutDate,
+                            CreateUnitRequest(unitName, address, tenantName, parsedDeposit, moveInDate, moveOutDate),
                         )
                     }
                 },
@@ -166,17 +103,87 @@ fun CreateUnitDialog(
             }
         },
         dismissButton = {
-            TextButton(
-                onClick = onDismiss,
-                modifier = Modifier.testTag("btn_cancel_create_unit"),
-            ) {
+            TextButton(onClick = onDismiss, modifier = Modifier.testTag("btn_cancel_create_unit")) {
                 Text(stringResource(R.string.action_cancel))
             }
         },
     )
 }
 
-@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun UnitDialogFields(
+    unitName: String,
+    address: String,
+    tenantName: String,
+    depositText: String,
+    moveInDate: String,
+    moveOutDate: String,
+    errorMessage: String?,
+    onUnitNameChange: (String) -> Unit,
+    onAddressChange: (String) -> Unit,
+    onTenantChange: (String) -> Unit,
+    onDepositChange: (String) -> Unit,
+    onMoveInChange: (String) -> Unit,
+    onMoveOutChange: (String) -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+            .semantics { testTagsAsResourceId = true },
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        OutlinedTextField(
+            value = unitName,
+            onValueChange = onUnitNameChange,
+            label = { Text(stringResource(R.string.unit_field_name)) },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth().testTag("input_unit_name"),
+        )
+        OutlinedTextField(
+            value = address,
+            onValueChange = onAddressChange,
+            label = { Text(stringResource(R.string.unit_field_address)) },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth().testTag("input_unit_address"),
+        )
+        OutlinedTextField(
+            value = tenantName,
+            onValueChange = onTenantChange,
+            label = { Text(stringResource(R.string.unit_field_tenant)) },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth().testTag("input_unit_tenant"),
+        )
+        OutlinedTextField(
+            value = depositText,
+            onValueChange = onDepositChange,
+            label = { Text(stringResource(R.string.unit_field_deposit)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth().testTag("input_unit_deposit"),
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedTextField(
+                value = moveInDate,
+                onValueChange = onMoveInChange,
+                label = { Text(stringResource(R.string.unit_field_move_in_date)) },
+                singleLine = true,
+                modifier = Modifier.weight(1f),
+            )
+            OutlinedTextField(
+                value = moveOutDate,
+                onValueChange = onMoveOutChange,
+                label = { Text(stringResource(R.string.unit_field_move_out_date)) },
+                singleLine = true,
+                modifier = Modifier.weight(1f),
+            )
+        }
+        if (errorMessage != null) {
+            Text(errorMessage, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+        }
+    }
+}
+
 @Composable
 fun AddRoomDialog(
     onDismiss: () -> Unit,
@@ -188,98 +195,28 @@ fun AddRoomDialog(
     var errorMessage by remember { mutableStateOf<String?>(null) }
     val nameError = stringResource(R.string.room_error_name)
 
-    val presets = listOf(
-        stringResource(R.string.room_preset_living),
-        stringResource(R.string.room_preset_kitchen),
-        stringResource(R.string.room_preset_bath),
-        stringResource(R.string.room_preset_bedroom),
-    )
-
     AlertDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.semantics { testTagsAsResourceId = true },
-        title = {
-            Text(
-                text = stringResource(R.string.room_dialog_title),
-                style = MaterialTheme.typography.headlineMedium,
-            )
-        },
+        title = { Text(stringResource(R.string.room_dialog_title), style = MaterialTheme.typography.headlineMedium) },
         text = {
-            Column(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
-                    .semantics { testTagsAsResourceId = true },
-                verticalArrangement = Arrangement.spacedBy(10.dp),
-            ) {
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp),
-                ) {
-                    presets.forEach { preset ->
-                        FilterChip(
-                            selected = roomName == preset,
-                            onClick = {
-                                roomName = preset
-                                errorMessage = null
-                            },
-                            label = { Text(preset) },
-                        )
-                    }
-                }
-                OutlinedTextField(
-                    value = roomName,
-                    onValueChange = {
-                        roomName = it
-                        errorMessage = null
-                    },
-                    label = { Text(stringResource(R.string.room_field_name)) },
-                    singleLine = true,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("input_room_name"),
-                )
-                OutlinedTextField(
-                    value = itemTitle,
-                    onValueChange = { itemTitle = it },
-                    label = { Text(stringResource(R.string.room_field_item)) },
-                    singleLine = true,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("input_room_item"),
-                )
-                AssetCategory.entries.forEach { cat ->
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { category = cat }
-                            .padding(vertical = 2.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        RadioButton(selected = category == cat, onClick = { category = cat })
-                        Text(
-                            text = assetCategoryLabel(cat),
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
-                    }
-                }
-                if (errorMessage != null) {
-                    Text(
-                        text = errorMessage.orEmpty(),
-                        color = MaterialTheme.colorScheme.error,
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                }
-            }
+            RoomDialogFields(
+                roomName = roomName,
+                itemTitle = itemTitle,
+                category = category,
+                errorMessage = errorMessage,
+                onRoomNameChange = {
+                    roomName = it
+                    errorMessage = null
+                },
+                onItemTitleChange = { itemTitle = it },
+                onCategoryChange = { category = it },
+            )
         },
         confirmButton = {
             Button(
                 onClick = {
-                    if (roomName.isBlank()) {
-                        errorMessage = nameError
-                    } else {
-                        onAdd(roomName, itemTitle, category)
-                    }
+                    if (roomName.isBlank()) errorMessage = nameError else onAdd(roomName, itemTitle, category)
                 },
                 modifier = Modifier.testTag("btn_confirm_add_room"),
             ) {
@@ -287,11 +224,71 @@ fun AddRoomDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.action_cancel))
-            }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         },
     )
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun RoomDialogFields(
+    roomName: String,
+    itemTitle: String,
+    category: AssetCategory,
+    errorMessage: String?,
+    onRoomNameChange: (String) -> Unit,
+    onItemTitleChange: (String) -> Unit,
+    onCategoryChange: (AssetCategory) -> Unit,
+) {
+    val presets = listOf(
+        stringResource(R.string.room_preset_living),
+        stringResource(R.string.room_preset_kitchen),
+        stringResource(R.string.room_preset_bath),
+        stringResource(R.string.room_preset_bedroom),
+    )
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+            .semantics { testTagsAsResourceId = true },
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            presets.forEach { preset ->
+                FilterChip(
+                    selected = roomName == preset,
+                    onClick = { onRoomNameChange(preset) },
+                    label = { Text(preset) },
+                )
+            }
+        }
+        OutlinedTextField(
+            value = roomName,
+            onValueChange = onRoomNameChange,
+            label = { Text(stringResource(R.string.room_field_name)) },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth().testTag("input_room_name"),
+        )
+        OutlinedTextField(
+            value = itemTitle,
+            onValueChange = onItemTitleChange,
+            label = { Text(stringResource(R.string.room_field_item)) },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth().testTag("input_room_item"),
+        )
+        AssetCategory.entries.forEach { cat ->
+            Row(
+                modifier = Modifier.fillMaxWidth().clickable { onCategoryChange(cat) }.padding(vertical = 2.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                RadioButton(selected = category == cat, onClick = { onCategoryChange(cat) })
+                Text(assetCategoryLabel(cat), style = MaterialTheme.typography.bodyMedium)
+            }
+        }
+        if (errorMessage != null) {
+            Text(errorMessage, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodyMedium)
+        }
+    }
 }
 
 @Composable
@@ -304,21 +301,14 @@ fun DeleteUnitConfirmDialog(
         onDismissRequest = onDismiss,
         modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text(stringResource(R.string.unit_delete_confirm_title)) },
-        text = {
-            Text(stringResource(R.string.unit_delete_confirm_body, unit.unitName))
-        },
+        text = { Text(stringResource(R.string.unit_delete_confirm_body, unit.unitName)) },
         confirmButton = {
-            Button(
-                onClick = onConfirm,
-                modifier = Modifier.testTag("btn_confirm_delete_unit"),
-            ) {
+            Button(onClick = onConfirm, modifier = Modifier.testTag("btn_confirm_delete_unit")) {
                 Text(stringResource(R.string.action_delete))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.action_cancel))
-            }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }
@@ -345,10 +335,7 @@ fun ShareImportDialog(
                     .semantics { testTagsAsResourceId = true },
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Text(
-                    text = stringResource(R.string.share_import_body, uriCount),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
+                Text(stringResource(R.string.share_import_body, uriCount), style = MaterialTheme.typography.bodyMedium)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     FilterChip(
                         selected = selectedSlot == PhotoSlot.MOVE_IN,
@@ -363,30 +350,18 @@ fun ShareImportDialog(
                 }
                 rooms.forEach { room ->
                     Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable { selectedRoomId = room.id },
+                        modifier = Modifier.fillMaxWidth().clickable { selectedRoomId = room.id },
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        RadioButton(
-                            selected = selectedRoomId == room.id,
-                            onClick = { selectedRoomId = room.id },
-                        )
-                        Text(
-                            text = "${room.roomName} · ${room.itemTitle}",
-                            style = MaterialTheme.typography.bodyMedium,
-                        )
+                        RadioButton(selected = selectedRoomId == room.id, onClick = { selectedRoomId = room.id })
+                        Text("${room.roomName} · ${room.itemTitle}", style = MaterialTheme.typography.bodyMedium)
                     }
                 }
             }
         },
         confirmButton = {
             Button(
-                onClick = {
-                    if (selectedRoomId.isNotBlank()) {
-                        onConfirm(selectedRoomId, selectedSlot)
-                    }
-                },
+                onClick = { if (selectedRoomId.isNotBlank()) onConfirm(selectedRoomId, selectedSlot) },
                 enabled = selectedRoomId.isNotBlank(),
                 modifier = Modifier.testTag("btn_confirm_share_import"),
             ) {
@@ -394,9 +369,7 @@ fun ShareImportDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.action_cancel))
-            }
+            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
         },
     )
 }

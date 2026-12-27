@@ -53,6 +53,26 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import kotlin.math.abs
 
+private data class CurtainRenderInput(
+    val splitX: Float,
+    val moveInBitmap: ImageBitmap?,
+    val moveOutBitmap: ImageBitmap?,
+    val condition: AuditCondition,
+    val ghostOverlayAlpha: Float,
+    val primaryColor: Color,
+    val wallGridColor: Color,
+    val damageColor: Color,
+)
+
+private data class ElevationStyle(
+    val isMoveOut: Boolean,
+    val condition: AuditCondition,
+    val wallColor: Color,
+    val gridColor: Color,
+    val trimColor: Color,
+    val damageColor: Color,
+)
+
 @Composable
 fun CompareCurtainCanvas(
     roomName: String,
@@ -110,14 +130,16 @@ fun CompareCurtainCanvas(
             ) {
                 val splitX = size.width * curtainRatio
                 drawSplitCurtainPanes(
-                    splitX = splitX,
-                    moveInBitmap = moveInBitmap,
-                    moveOutBitmap = moveOutBitmap,
-                    condition = condition,
-                    ghostOverlayAlpha = ghostOverlayAlpha,
-                    primaryColor = primaryColor,
-                    wallGridColor = wallGridColor,
-                    damageColor = damageColor,
+                    CurtainRenderInput(
+                        splitX = splitX,
+                        moveInBitmap = moveInBitmap,
+                        moveOutBitmap = moveOutBitmap,
+                        condition = condition,
+                        ghostOverlayAlpha = ghostOverlayAlpha,
+                        primaryColor = primaryColor,
+                        wallGridColor = wallGridColor,
+                        damageColor = damageColor,
+                    ),
                 )
                 drawCurtainHandle(splitX = splitX, accentColor = accentColor)
             }
@@ -175,45 +197,42 @@ private fun CurtainTimestampBadges(
     }
 }
 
-private fun DrawScope.drawSplitCurtainPanes(
-    splitX: Float,
-    moveInBitmap: ImageBitmap?,
-    moveOutBitmap: ImageBitmap?,
-    condition: AuditCondition,
-    ghostOverlayAlpha: Float,
-    primaryColor: Color,
-    wallGridColor: Color,
-    damageColor: Color,
-) {
-    clipRect(left = 0f, top = 0f, right = splitX, bottom = size.height) {
-        if (moveInBitmap != null) {
-            drawImage(moveInBitmap, IntOffset.Zero, IntSize(size.width.toInt(), size.height.toInt()))
+private fun DrawScope.drawSplitCurtainPanes(input: CurtainRenderInput) {
+    clipRect(left = 0f, top = 0f, right = input.splitX, bottom = size.height) {
+        val inBmp = input.moveInBitmap
+        if (inBmp != null) {
+            drawImage(inBmp, IntOffset.Zero, IntSize(size.width.toInt(), size.height.toInt()))
         } else {
             drawSchematicElevation(
-                isMoveOut = false,
-                condition = AuditCondition.UNCHANGED,
-                wallColor = Color(0xFFF3ECE0),
-                gridColor = wallGridColor,
-                trimColor = primaryColor.copy(alpha = 0.35f),
-                damageColor = damageColor,
+                ElevationStyle(
+                    isMoveOut = false,
+                    condition = AuditCondition.UNCHANGED,
+                    wallColor = Color(0xFFF3ECE0),
+                    gridColor = input.wallGridColor,
+                    trimColor = input.primaryColor.copy(alpha = 0.35f),
+                    damageColor = input.damageColor,
+                ),
             )
         }
     }
 
-    clipRect(left = splitX, top = 0f, right = size.width, bottom = size.height) {
-        if (moveOutBitmap != null) {
-            drawImage(moveOutBitmap, IntOffset.Zero, IntSize(size.width.toInt(), size.height.toInt()))
+    clipRect(left = input.splitX, top = 0f, right = size.width, bottom = size.height) {
+        val outBmp = input.moveOutBitmap
+        if (outBmp != null) {
+            drawImage(outBmp, IntOffset.Zero, IntSize(size.width.toInt(), size.height.toInt()))
         } else {
             drawSchematicElevation(
-                isMoveOut = true,
-                condition = condition,
-                wallColor = Color(0xFFEAE2D4),
-                gridColor = wallGridColor,
-                trimColor = primaryColor.copy(alpha = 0.45f),
-                damageColor = damageColor,
+                ElevationStyle(
+                    isMoveOut = true,
+                    condition = input.condition,
+                    wallColor = Color(0xFFEAE2D4),
+                    gridColor = input.wallGridColor,
+                    trimColor = input.primaryColor.copy(alpha = 0.45f),
+                    damageColor = input.damageColor,
+                ),
             )
         }
-        drawGhostOverlay(moveInBitmap, ghostOverlayAlpha, primaryColor)
+        drawGhostOverlay(input.moveInBitmap, input.ghostOverlayAlpha, input.primaryColor)
     }
 }
 
@@ -270,33 +289,26 @@ private fun DrawScope.drawCurtainHandle(splitX: Float, accentColor: Color) {
     )
 }
 
-private fun DrawScope.drawSchematicElevation(
-    isMoveOut: Boolean,
-    condition: AuditCondition,
-    wallColor: Color,
-    gridColor: Color,
-    trimColor: Color,
-    damageColor: Color,
-) {
-    drawRect(color = wallColor, size = size)
+private fun DrawScope.drawSchematicElevation(style: ElevationStyle) {
+    drawRect(color = style.wallColor, size = size)
     val stepX = size.width / 8f
     val stepY = size.height / 6f
     for (i in 1..7) {
-        drawLine(gridColor.copy(alpha = 0.45f), Offset(i * stepX, 0f), Offset(i * stepX, size.height), 1f)
+        drawLine(style.gridColor.copy(alpha = 0.45f), Offset(i * stepX, 0f), Offset(i * stepX, size.height), 1f)
     }
     for (j in 1..5) {
-        drawLine(gridColor.copy(alpha = 0.45f), Offset(0f, j * stepY), Offset(size.width, j * stepY), 1f)
+        drawLine(style.gridColor.copy(alpha = 0.45f), Offset(0f, j * stepY), Offset(size.width, j * stepY), 1f)
     }
     drawRoundRect(
-        color = trimColor,
+        color = style.trimColor,
         topLeft = Offset(size.width * 0.16f, size.height * 0.2f),
         size = Size(size.width * 0.68f, size.height * 0.48f),
         cornerRadius = CornerRadius(6.dp.toPx()),
         style = Stroke(width = 2.dp.toPx()),
     )
-    drawLine(trimColor, Offset(0f, size.height * 0.82f), Offset(size.width, size.height * 0.82f), 3.dp.toPx())
-    if (isMoveOut) {
-        drawConditionMarker(condition, damageColor)
+    drawLine(style.trimColor, Offset(0f, size.height * 0.82f), Offset(size.width, size.height * 0.82f), 3.dp.toPx())
+    if (style.isMoveOut) {
+        drawConditionMarker(style.condition, style.damageColor)
     }
 }
 

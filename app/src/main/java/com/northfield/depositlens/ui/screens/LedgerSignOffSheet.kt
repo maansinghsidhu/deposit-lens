@@ -247,7 +247,11 @@ private fun LedgerExportSection(
             )
             OutlinedButton(
                 onClick = {
-                    val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", lastExportedFile)
+                    val uri = FileProvider.getUriForFile(
+                        context,
+                        "${context.packageName}.fileprovider",
+                        lastExportedFile,
+                    )
                     val mime = if (lastExportedFile.extension == "pdf") "application/pdf" else "text/csv"
                     val shareIntent = Intent(Intent.ACTION_SEND).apply {
                         type = mime

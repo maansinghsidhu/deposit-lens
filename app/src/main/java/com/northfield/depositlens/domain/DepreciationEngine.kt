@@ -6,15 +6,13 @@ import kotlin.math.roundToLong
 object DepreciationEngine {
 
     fun calculateRemainingLifeRatio(category: AssetCategory, ageMonths: Int): Double {
-        if (category == AssetCategory.CLEANING_NO_PRORATION || category.usefulLifeYears <= 0) {
-            return 1.0
-        }
         val totalLifeMonths = category.usefulLifeYears * 12
         val clampedAge = max(0, ageMonths)
-        if (clampedAge >= totalLifeMonths) {
-            return 0.0
+        return when {
+            category == AssetCategory.CLEANING_NO_PRORATION || category.usefulLifeYears <= 0 -> 1.0
+            clampedAge >= totalLifeMonths -> 0.0
+            else -> (totalLifeMonths - clampedAge).toDouble() / totalLifeMonths.toDouble()
         }
-        return (totalLifeMonths - clampedAge).toDouble() / totalLifeMonths.toDouble()
     }
 
     fun calculateRemainingLifePercent(category: AssetCategory, ageMonths: Int): Int =

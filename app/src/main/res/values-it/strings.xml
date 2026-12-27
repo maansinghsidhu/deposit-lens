@@ -39,7 +39,7 @@
     <string name="phase_move_out">Audit Uscita</string>
 
     <string name="empty_units_title">Inizia il Tuo Primo Turnover</string>
-    <string name="empty_units_body">Cattura le foto baseline d'ingresso, confronta la condizione d'uscita con la lente a tendina e calcola l'ammortamento per usura offline.</string>
+    <string name="empty_units_body">Cattura le foto baseline d\'ingresso, confronta la condizione d\'uscita con la lente a tendina e calcola l\'ammortamento per usura offline.</string>
     <string name="empty_units_cta">Crea Unità di Riconsegna</string>
     <string name="empty_rooms_title">Nessuna Stanza Aggiunta</string>
     <string name="empty_rooms_body">Aggiungi stanze o modelli standard per tracciare la condizione di pareti, pavimenti ed elettrodomestici.</string>
@@ -99,7 +99,7 @@
 
     <string name="ledger_title">Registro Deposito Cauzionale</string>
     <string name="ledger_itemized_section">Deduzioni Analitiche</string>
-    <string name="ledger_no_deductions">Nessuna deduzione addebitabile all'inquilino registrata. Intero deposito rimborsabile.</string>
+    <string name="ledger_no_deductions">Nessuna deduzione addebitabile all\'inquilino registrata. Intero deposito rimborsabile.</string>
     <string name="ledger_signatures_section">Firma di Sopralluogo</string>
     <string name="ledger_landlord_sig">Firma Locatore / Ispettore</string>
     <string name="ledger_tenant_sig">Firma Inquilino</string>
@@ -111,9 +111,9 @@
     <string name="settings_title">Piano Pro &amp; Sincronizzazione Cloud</string>
     <string name="settings_pro_active">DepositLens Pro Attivo</string>
     <string name="settings_free_active">Livello Offline Gratuito</string>
-    <string name="settings_plan_monthly">Pro Mensile â€” %1$s</string>
-    <string name="settings_plan_yearly">Pro Annuale (Miglior Valore) â€” %1$s</string>
-    <string name="settings_plan_lifetime">Sblocco a Vita â€” %1$s</string>
+    <string name="settings_plan_monthly">Pro Mensile — %1$s</string>
+    <string name="settings_plan_yearly">Pro Annuale (Miglior Valore) — %1$s</string>
+    <string name="settings_plan_lifetime">Sblocco a Vita — %1$s</string>
     <string name="settings_restore_purchases">Ripristina Acquisti</string>
     <string name="settings_pro_preview_label">Debug / Test Anteprima Pro</string>
     <string name="settings_pro_preview_desc">Attiva le funzionalità Pro localmente per la verifica QA offline.</string>
@@ -133,6 +133,6 @@
     <string name="share_import_slot_out">Slot Uscita</string>
     <string name="share_import_confirm">Importa nella Stanza</string>
 
-    <string name="error_generic">Impossibile completare l'azione. Riprova.</string>
+    <string name="error_generic">Impossibile completare l\'azione. Riprova.</string>
     <string name="pro_locked_message">Aggiorna a DepositLens Pro per sbloccare la bozza delta foto IA, la sincronizzazione cloud e le esportazioni PDF per il tribunale.</string>
 </resources>

@@ -22,3 +22,5 @@ complexity:
     threshold: 95
   TooManyFunctions:
     thresholdInFiles: 24
+    thresholdInClasses: 40
+    thresholdInInterfaces: 20
