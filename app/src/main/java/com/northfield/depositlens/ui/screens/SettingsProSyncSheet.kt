@@ -168,18 +168,22 @@ private fun PlanCatalogRow(item: BillingCatalogItem, onBuy: () -> Unit) {
         BillingPlan.LIFETIME -> R.string.settings_plan_lifetime
     }
     val isBestValue = item.plan == BillingPlan.YEARLY
+    val containerColor = if (isBestValue) {
+        MaterialTheme.colorScheme.secondaryContainer
+    } else {
+        MaterialTheme.colorScheme.surfaceContainerLow
+    }
+    val borderColor = if (isBestValue) {
+        MaterialTheme.colorScheme.secondary
+    } else {
+        MaterialTheme.colorScheme.outlineVariant
+    }
+    val tnumTitleStyle = MaterialTheme.typography.titleMedium.merge(
+        TextStyle(fontFeatureSettings = "tnum"),
+    )
     Card(
-        colors = CardDefaults.cardColors(
-            containerColor = if (isBestValue) {
-                MaterialTheme.colorScheme.secondaryContainer
-            } else {
-                MaterialTheme.colorScheme.surfaceContainerLow
-            },
-        ),
-        border = BorderStroke(
-            width = if (isBestValue) 1.5.dp else 1.dp,
-            color = if (isBestValue) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.outlineVariant,
-        ),
+        colors = CardDefaults.cardColors(containerColor = containerColor),
+        border = BorderStroke(width = if (isBestValue) 1.5.dp else 1.dp, color = borderColor),
     ) {
         Row(
             modifier = Modifier
@@ -190,10 +194,13 @@ private fun PlanCatalogRow(item: BillingCatalogItem, onBuy: () -> Unit) {
         ) {
             Text(
                 text = stringResource(labelRes, item.formattedPrice),
-                style = MaterialTheme.typography.titleMedium.merge(TextStyle(fontFeatureSettings = "tnum")),
+                style = tnumTitleStyle,
                 modifier = Modifier.weight(1f),
             )
-            Button(onClick = onBuy, modifier = Modifier.testTag("btn_buy_${item.plan.productId}")) {
+            Button(
+                onClick = onBuy,
+                modifier = Modifier.testTag("btn_buy_${item.plan.productId}"),
+            ) {
                 Text(item.formattedPrice)
             }
         }

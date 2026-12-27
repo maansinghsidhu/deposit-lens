@@ -134,6 +134,10 @@ fun RoomInspectorSheet(
             onApplyAi = { viewModel.applyAiDraft(room.id) },
             onDismiss = onDismiss,
             onSave = {
+                val parsedAge = ageText.toIntOrNull()?.coerceAtLeast(0) ?: 0
+                val parsedRepairCents = ((repairText.toDoubleOrNull() ?: 0.0) * 100.0)
+                    .toLong()
+                    .coerceAtLeast(0L)
                 viewModel.updateRoomAudit(
                     RoomAuditUpdate(
                         roomId = room.id,
