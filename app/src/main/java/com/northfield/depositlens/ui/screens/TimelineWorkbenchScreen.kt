@@ -58,6 +58,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -91,11 +92,12 @@ fun TimelineWorkbenchScreen(
     viewModel: DepositLensViewModel,
     uiState: DepositLensUiState,
 ) {
-    var showCreateUnitDialog by remember { mutableStateOf(false) }
-    var showAddRoomDialog by remember { mutableStateOf(false) }
-    var showLedgerSheet by remember { mutableStateOf(false) }
-    var showSettingsSheet by remember { mutableStateOf(false) }
-    var unitPendingDelete by remember { mutableStateOf<TurnoverUnit?>(null) }
+    var showCreateUnitDialog by rememberSaveable { mutableStateOf(false) }
+    var showAddRoomDialog by rememberSaveable { mutableStateOf(false) }
+    var showLedgerSheet by rememberSaveable { mutableStateOf(false) }
+    var showSettingsSheet by rememberSaveable { mutableStateOf(false) }
+    var unitPendingDeleteId by rememberSaveable { mutableStateOf<String?>(null) }
+    val unitPendingDelete = uiState.units.firstOrNull { it.id == unitPendingDeleteId }
 
     val openNewUnitTrigger by viewModel.shouldOpenNewUnitDialog.collectAsStateWithLifecycle()
     val openLedgerTrigger by viewModel.shouldOpenLedgerSheet.collectAsStateWithLifecycle()
@@ -135,7 +137,7 @@ fun TimelineWorkbenchScreen(
                 onOpenNewUnit = { showCreateUnitDialog = true },
                 onOpenLedger = { showLedgerSheet = true },
                 onOpenSettings = { showSettingsSheet = true },
-                onRequestDeleteUnit = { unitPendingDelete = it },
+                onRequestDeleteUnit = { unitPendingDeleteId = it.id },
             )
         },
         bottomBar = {
@@ -182,7 +184,7 @@ fun TimelineWorkbenchScreen(
         onCloseAddRoom = { showAddRoomDialog = false },
         onCloseLedger = { showLedgerSheet = false },
         onCloseSettings = { showSettingsSheet = false },
-        onClearDeleteUnit = { unitPendingDelete = null },
+        onClearDeleteUnit = { unitPendingDeleteId = null },
     )
 }
 

@@ -1,0 +1,48 @@
+appId: com.northfield.depositlens
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "btn_empty_create_unit"
+- takeScreenshot: "01-empty-portfolio"
+- tapOn:
+    id: "btn_empty_create_unit"
+- tapOn:
+    id: "input_unit_name"
+- inputText: "Oakwood 4B"
+- hideKeyboard
+- tapOn:
+    id: "input_unit_tenant"
+- inputText: "Jordan Lee"
+- hideKeyboard
+- tapOn:
+    id: "input_unit_deposit"
+- eraseText: 10
+- inputText: "2000"
+- hideKeyboard
+- tapOn:
+    id: "btn_confirm_create_unit"
+- assertVisible:
+    id: "metric_deposit_held"
+- assertVisible:
+    id: "room_card_living_room"
+- takeScreenshot: "01-unit-timeline"
+- tapOn:
+    id: "btn_add_room"
+- tapOn:
+    id: "input_room_name"
+- inputText: "Balcony"
+- hideKeyboard
+- tapOn:
+    id: "input_room_item"
+- inputText: "Railing"
+- hideKeyboard
+- tapOn:
+    id: "btn_confirm_add_room"
+- scrollUntilVisible:
+    element:
+      id: "room_card_balcony"
+    direction: DOWN
+- assertVisible:
+    id: "room_card_balcony"
+- takeScreenshot: "01-custom-room-added"

@@ -1,5 +1,7 @@
 package com.northfield.depositlens.ui.screens
 
+import android.Manifest
+import android.content.pm.PackageManager
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -41,7 +43,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -55,6 +57,7 @@ import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import com.northfield.depositlens.R
 import com.northfield.depositlens.domain.AiDeltaAnalysis
@@ -80,23 +83,40 @@ fun RoomInspectorSheet(
     val context = LocalContext.current
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
-    var condition by remember(room.id) { mutableStateOf(room.condition) }
-    var category by remember(room.id) { mutableStateOf(room.assetCategory) }
-    var ageText by remember(room.id) { mutableStateOf(room.assetAgeMonths.toString()) }
-    var repairText by remember(room.id) {
+    var conditionName by rememberSaveable(room.id) { mutableStateOf(room.condition.name) }
+    var categoryName by rememberSaveable(room.id) { mutableStateOf(room.assetCategory.name) }
+    val condition = AuditCondition.entries.firstOrNull { it.name == conditionName } ?: room.condition
+    val category = AssetCategory.entries.firstOrNull { it.name == categoryName } ?: room.assetCategory
+    var ageText by rememberSaveable(room.id) { mutableStateOf(room.assetAgeMonths.toString()) }
+    var repairText by rememberSaveable(room.id) {
         mutableStateOf(if (room.repairCostCents > 0L) (room.repairCostCents / 100.0).toString() else "")
     }
-    var notes by remember(room.id) { mutableStateOf(room.notes) }
-    var ghostOpacity by remember(room.id) { mutableFloatStateOf(0f) }
-    var pendingPhotoSlot by remember { mutableStateOf(PhotoSlot.MOVE_OUT) }
-    var pendingCameraUri by remember { mutableStateOf<Uri?>(null) }
+    var notes by rememberSaveable(room.id) { mutableStateOf(room.notes) }
+    var ghostOpacity by rememberSaveable(room.id) { mutableFloatStateOf(0f) }
+    var pendingSlotName by rememberSaveable { mutableStateOf(PhotoSlot.MOVE_OUT.name) }
+    var pendingCameraUriStr by rememberSaveable { mutableStateOf<String?>(null) }
 
     val galleryPicker = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
-        if (uri != null) viewModel.attachPhotoToRoom(room.id, pendingPhotoSlot, uri)
+        val slot = PhotoSlot.entries.firstOrNull { it.name == pendingSlotName } ?: PhotoSlot.MOVE_OUT
+        if (uri != null) viewModel.attachPhotoToRoom(room.id, slot, uri)
     }
     val cameraLauncher = rememberLauncherForActivityResult(ActivityResultContracts.TakePicture()) { ok ->
-        val uri = pendingCameraUri
-        if (ok && uri != null) viewModel.attachPhotoToRoom(room.id, pendingPhotoSlot, uri)
+        val uri = pendingCameraUriStr?.let(Uri::parse)
+        val slot = PhotoSlot.entries.firstOrNull { it.name == pendingSlotName } ?: PhotoSlot.MOVE_OUT
+        if (ok && uri != null) viewModel.attachPhotoToRoom(room.id, slot, uri)
+    }
+    val launchCam = {
+        pendingSlotName = PhotoSlot.MOVE_OUT.name
+        val uri = FileProvider.getUriForFile(
+            context,
+            "${context.packageName}.fileprovider",
+            viewModel.createCameraCaptureFile(),
+        )
+        pendingCameraUriStr = uri.toString()
+        cameraLauncher.launch(uri)
+    }
+    val cameraPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (granted) launchCam()
     }
 
     ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
@@ -110,49 +130,54 @@ fun RoomInspectorSheet(
             notes = notes,
             ghostOpacity = ghostOpacity,
             onGhostOpacityChange = { ghostOpacity = it },
-            onConditionChange = { condition = it },
-            onCategoryChange = { category = it },
+            onConditionChange = { conditionName = it.name },
+            onCategoryChange = { categoryName = it.name },
             onAgeChange = { ageText = it },
             onRepairChange = { repairText = it },
             onNotesChange = { notes = it },
             onPickMoveIn = {
-                pendingPhotoSlot = PhotoSlot.MOVE_IN
+                pendingSlotName = PhotoSlot.MOVE_IN.name
                 galleryPicker.launch("image/*")
             },
             onPickMoveOut = {
-                pendingPhotoSlot = PhotoSlot.MOVE_OUT
+                pendingSlotName = PhotoSlot.MOVE_OUT.name
                 galleryPicker.launch("image/*")
             },
             onCaptureMoveOut = {
-                pendingPhotoSlot = PhotoSlot.MOVE_OUT
-                val file = viewModel.createCameraCaptureFile()
-                val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
-                pendingCameraUri = uri
-                cameraLauncher.launch(uri)
+                val hasCam = ContextCompat.checkSelfPermission(
+                    context,
+                    Manifest.permission.CAMERA,
+                ) == PackageManager.PERMISSION_GRANTED
+                if (hasCam) launchCam() else cameraPerm.launch(Manifest.permission.CAMERA)
             },
             onAnalyze = { viewModel.runAiDeltaDraft(room.id) },
             onApplyAi = { viewModel.applyAiDraft(room.id) },
             onDismiss = onDismiss,
             onSave = {
-                val parsedAge = ageText.toIntOrNull()?.coerceAtLeast(0) ?: 0
-                val parsedRepairCents = ((repairText.toDoubleOrNull() ?: 0.0) * 100.0)
-                    .toLong()
-                    .coerceAtLeast(0L)
                 viewModel.updateRoomAudit(
-                    RoomAuditUpdate(
-                        roomId = room.id,
-                        condition = condition,
-                        category = category,
-                        ageMonths = parsedAge,
-                        repairCostCents = parsedRepairCents,
-                        notes = notes,
-                    ),
+                    buildRoomAuditUpdate(room.id, condition, category, ageText, repairText)
+                        .copy(notes = notes),
                 )
                 onDismiss()
             },
         )
     }
 }
+
+private fun buildRoomAuditUpdate(
+    roomId: String,
+    condition: AuditCondition,
+    category: AssetCategory,
+    ageText: String,
+    repairText: String,
+) = RoomAuditUpdate(
+    roomId = roomId,
+    condition = condition,
+    category = category,
+    ageMonths = ageText.toIntOrNull()?.coerceAtLeast(0) ?: 0,
+    repairCostCents = ((repairText.toDoubleOrNull() ?: 0.0) * 100.0).toLong().coerceAtLeast(0L),
+    notes = "",
+)
 
 @Composable
 private fun RoomInspectorBody(
@@ -443,13 +468,15 @@ private fun AiDeltaSection(
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 OutlinedButton(
                     onClick = onAnalyze,
                     enabled = !isLoading,
-                    modifier = Modifier.testTag("btn_ai_delta"),
+                    modifier = Modifier
+                        .weight(1f, fill = false)
+                        .testTag("btn_ai_delta"),
                 ) {
                     Icon(Icons.Outlined.AutoAwesome, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(modifier = Modifier.width(6.dp))

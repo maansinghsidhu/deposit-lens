@@ -1,0 +1,50 @@
+appId: com.northfield.depositlens
+---
+- launchApp
+- assertVisible:
+    id: "metric_deposit_held"
+- scrollUntilVisible:
+    element:
+      id: "room_card_living_room"
+    direction: DOWN
+- tapOn:
+    id: "room_card_living_room"
+- assertVisible:
+    id: "canvas_split_curtain"
+- swipe:
+    start: "25%, 30%"
+    end: "75%, 30%"
+- takeScreenshot: "02-split-curtain-inspector"
+- scrollUntilVisible:
+    element:
+      id: "chip_condition_tenant_damage"
+    direction: DOWN
+- tapOn:
+    id: "chip_condition_tenant_damage"
+- scrollUntilVisible:
+    element:
+      id: "input_asset_age_months"
+    direction: DOWN
+- tapOn:
+    id: "input_asset_age_months"
+- eraseText: 5
+- inputText: "18"
+- hideKeyboard
+- tapOn:
+    id: "input_repair_cost"
+- eraseText: 5
+- inputText: "400"
+- hideKeyboard
+- tapOn:
+    id: "input_room_notes"
+- inputText: "Wall gouge near window"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "btn_save_room_audit"
+    direction: DOWN
+- tapOn:
+    id: "btn_save_room_audit"
+- assertVisible:
+    id: "metric_deductions"
+- takeScreenshot: "02-deductions-updated"
