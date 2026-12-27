@@ -1,6 +1,22 @@
 appId: com.northfield.depositlens
 ---
-- launchApp
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "btn_empty_create_unit"
+- tapOn:
+    id: "btn_empty_create_unit"
+- tapOn:
+    id: "input_unit_name"
+- inputText: "Oakwood 4B"
+- hideKeyboard
+- tapOn:
+    id: "input_unit_deposit"
+- eraseText: 10
+- inputText: "2000"
+- hideKeyboard
+- tapOn:
+    id: "btn_confirm_create_unit"
 - assertVisible:
     id: "metric_deposit_held"
 - scrollUntilVisible:
@@ -30,11 +46,19 @@ appId: com.northfield.depositlens
 - eraseText: 5
 - inputText: "18"
 - hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "input_repair_cost"
+    direction: DOWN
 - tapOn:
     id: "input_repair_cost"
 - eraseText: 5
 - inputText: "400"
 - hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "input_room_notes"
+    direction: DOWN
 - tapOn:
     id: "input_room_notes"
 - inputText: "Wall gouge near window"

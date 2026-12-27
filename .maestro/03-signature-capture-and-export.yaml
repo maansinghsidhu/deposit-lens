@@ -1,10 +1,30 @@
 appId: com.northfield.depositlens
 ---
-- launchApp
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "btn_empty_create_unit"
+- tapOn:
+    id: "btn_empty_create_unit"
+- tapOn:
+    id: "input_unit_name"
+- inputText: "Oakwood 4B"
+- hideKeyboard
+- tapOn:
+    id: "input_unit_deposit"
+- eraseText: 10
+- inputText: "2000"
+- hideKeyboard
+- tapOn:
+    id: "btn_confirm_create_unit"
 - assertVisible:
     id: "btn_open_ledger"
 - tapOn:
     id: "btn_open_ledger"
+- scrollUntilVisible:
+    element:
+      id: "canvas_landlord_signature"
+    direction: DOWN
 - assertVisible:
     id: "canvas_landlord_signature"
 - swipe:
@@ -60,6 +80,10 @@ appId: com.northfield.depositlens
     direction: DOWN
 - tapOn:
     id: "btn_ai_delta"
+- scrollUntilVisible:
+    element:
+      id: "btn_apply_ai_draft"
+    direction: DOWN
 - assertVisible:
     id: "btn_apply_ai_draft"
 - takeScreenshot: "03-ai-delta-draft"
