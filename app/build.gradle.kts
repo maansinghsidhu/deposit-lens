@@ -125,6 +125,7 @@ ksp {
 }
 
 tasks.withType<Test>().configureEach {
+    maxHeapSize = "2g"
     systemProperty(
         "robolectric.dependency.repo.url",
         "https://maven-central.storage-download.googleapis.com/maven2",
