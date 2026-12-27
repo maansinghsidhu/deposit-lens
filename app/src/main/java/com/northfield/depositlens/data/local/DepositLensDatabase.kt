@@ -21,14 +21,12 @@ abstract class DepositLensDatabase : RoomDatabase() {
         @Volatile
         private var instance: DepositLensDatabase? = null
 
-        fun getInstance(context: Context): DepositLensDatabase {
-            return instance ?: synchronized(this) {
-                instance ?: Room.databaseBuilder(
-                    context.applicationContext,
-                    DepositLensDatabase::class.java,
-                    "deposit_lens.db",
-                ).build().also { instance = it }
-            }
+        fun getInstance(context: Context): DepositLensDatabase = instance ?: synchronized(this) {
+            instance ?: Room.databaseBuilder(
+                context.applicationContext,
+                DepositLensDatabase::class.java,
+                "deposit_lens.db",
+            ).build().also { instance = it }
         }
     }
 }
