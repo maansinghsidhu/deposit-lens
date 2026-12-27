@@ -92,9 +92,18 @@ fun CreateUnitDialog(
                     when {
                         unitName.isBlank() -> errorMessage = nameRequiredError
                         parsedDeposit == null || parsedDeposit < 0.0 -> errorMessage = depositError
-                        else -> onCreate(
-                            CreateUnitRequest(unitName, address, tenantName, parsedDeposit, moveInDate, moveOutDate),
-                        )
+                        else -> {
+                            onCreate(
+                                CreateUnitRequest(
+                                    unitName = unitName,
+                                    address = address,
+                                    tenantName = tenantName,
+                                    depositDollars = parsedDeposit,
+                                    moveInDate = moveInDate,
+                                    moveOutDate = moveOutDate,
+                                ),
+                            )
+                        }
                     }
                 },
                 modifier = Modifier.testTag("btn_confirm_create_unit"),

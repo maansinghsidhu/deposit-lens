@@ -99,93 +99,132 @@ fun RoomInspectorSheet(
         if (ok && uri != null) viewModel.attachPhotoToRoom(room.id, pendingPhotoSlot, uri)
     }
 
+    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
+        RoomInspectorBody(
+            room = room,
+            uiState = uiState,
+            condition = condition,
+            category = category,
+            ageText = ageText,
+            repairText = repairText,
+            notes = notes,
+            ghostOpacity = ghostOpacity,
+            onGhostOpacityChange = { ghostOpacity = it },
+            onConditionChange = { condition = it },
+            onCategoryChange = { category = it },
+            onAgeChange = { ageText = it },
+            onRepairChange = { repairText = it },
+            onNotesChange = { notes = it },
+            onPickMoveIn = {
+                pendingPhotoSlot = PhotoSlot.MOVE_IN
+                galleryPicker.launch("image/*")
+            },
+            onPickMoveOut = {
+                pendingPhotoSlot = PhotoSlot.MOVE_OUT
+                galleryPicker.launch("image/*")
+            },
+            onCaptureMoveOut = {
+                pendingPhotoSlot = PhotoSlot.MOVE_OUT
+                val file = viewModel.createCameraCaptureFile()
+                val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+                pendingCameraUri = uri
+                cameraLauncher.launch(uri)
+            },
+            onAnalyze = { viewModel.runAiDeltaDraft(room.id) },
+            onApplyAi = { viewModel.applyAiDraft(room.id) },
+            onDismiss = onDismiss,
+            onSave = {
+                viewModel.updateRoomAudit(
+                    RoomAuditUpdate(
+                        roomId = room.id,
+                        condition = condition,
+                        category = category,
+                        ageMonths = parsedAge,
+                        repairCostCents = parsedRepairCents,
+                        notes = notes,
+                    ),
+                )
+                onDismiss()
+            },
+        )
+    }
+}
+
+@Composable
+private fun RoomInspectorBody(
+    room: RoomComparison,
+    uiState: DepositLensUiState,
+    condition: AuditCondition,
+    category: AssetCategory,
+    ageText: String,
+    repairText: String,
+    notes: String,
+    ghostOpacity: Float,
+    onGhostOpacityChange: (Float) -> Unit,
+    onConditionChange: (AuditCondition) -> Unit,
+    onCategoryChange: (AssetCategory) -> Unit,
+    onAgeChange: (String) -> Unit,
+    onRepairChange: (String) -> Unit,
+    onNotesChange: (String) -> Unit,
+    onPickMoveIn: () -> Unit,
+    onPickMoveOut: () -> Unit,
+    onCaptureMoveOut: () -> Unit,
+    onAnalyze: () -> Unit,
+    onApplyAi: () -> Unit,
+    onDismiss: () -> Unit,
+    onSave: () -> Unit,
+) {
     val parsedAge = ageText.toIntOrNull()?.coerceAtLeast(0) ?: 0
     val parsedRepairCents = ((repairText.toDoubleOrNull() ?: 0.0) * 100.0).toLong().coerceAtLeast(0L)
 
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 8.dp)
-                .semantics { testTagsAsResourceId = true },
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            Text("${room.roomName} — ${room.itemTitle}", style = MaterialTheme.typography.headlineMedium)
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 16.dp, vertical = 8.dp)
+            .semantics { testTagsAsResourceId = true },
+        verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Text("${room.roomName} — ${room.itemTitle}", style = MaterialTheme.typography.headlineMedium)
 
-            CompareCurtainCanvas(
-                roomName = room.roomName,
-                condition = condition,
-                moveInPhotoPath = room.moveInPhotoPath,
-                moveOutPhotoPath = room.moveOutPhotoPath,
-                moveInTimestamp = room.moveInTimestamp,
-                moveOutTimestamp = room.moveOutTimestamp,
-                ghostOverlayAlpha = ghostOpacity,
-            )
+        CompareCurtainCanvas(
+            roomName = room.roomName,
+            condition = condition,
+            moveInPhotoPath = room.moveInPhotoPath,
+            moveOutPhotoPath = room.moveOutPhotoPath,
+            moveInTimestamp = room.moveInTimestamp,
+            moveOutTimestamp = room.moveOutTimestamp,
+            ghostOverlayAlpha = ghostOpacity,
+        )
 
-            GhostOpacityControl(
-                ghostOpacity = ghostOpacity,
-                onValueChange = { ghostOpacity = it },
-            )
-
-            PhotoActionRow(
-                room = room,
-                onPickMoveIn = {
-                    pendingPhotoSlot = PhotoSlot.MOVE_IN
-                    galleryPicker.launch("image/*")
-                },
-                onPickMoveOut = {
-                    pendingPhotoSlot = PhotoSlot.MOVE_OUT
-                    galleryPicker.launch("image/*")
-                },
-                onCaptureMoveOut = {
-                    pendingPhotoSlot = PhotoSlot.MOVE_OUT
-                    val file = viewModel.createCameraCaptureFile()
-                    val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
-                    pendingCameraUri = uri
-                    cameraLauncher.launch(uri)
-                },
-            )
-
-            AuditControlsSection(
-                condition = condition,
-                category = category,
-                ageText = ageText,
-                repairText = repairText,
-                notes = notes,
-                parsedAge = parsedAge,
-                parsedRepairCents = parsedRepairCents,
-                onConditionChange = { condition = it },
-                onCategoryChange = { category = it },
-                onAgeChange = { ageText = it },
-                onRepairChange = { repairText = it },
-                onNotesChange = { notes = it },
-            )
-
-            AiDeltaSection(
-                isLoading = uiState.isAiLoading,
-                aiDraft = uiState.aiDraft,
-                onAnalyze = { viewModel.runAiDeltaDraft(room.id) },
-                onApply = { viewModel.applyAiDraft(room.id) },
-            )
-
-            InspectorFooterActions(
-                onDismiss = onDismiss,
-                onSave = {
-                    viewModel.updateRoomAudit(
-                        RoomAuditUpdate(
-                            roomId = room.id,
-                            condition = condition,
-                            category = category,
-                            ageMonths = parsedAge,
-                            repairCostCents = parsedRepairCents,
-                            notes = notes,
-                        ),
-                    )
-                    onDismiss()
-                },
-            )
-        }
+        GhostOpacityControl(ghostOpacity = ghostOpacity, onValueChange = onGhostOpacityChange)
+        PhotoActionRow(
+            room = room,
+            onPickMoveIn = onPickMoveIn,
+            onPickMoveOut = onPickMoveOut,
+            onCaptureMoveOut = onCaptureMoveOut,
+        )
+        AuditControlsSection(
+            condition = condition,
+            category = category,
+            ageText = ageText,
+            repairText = repairText,
+            notes = notes,
+            parsedAge = parsedAge,
+            parsedRepairCents = parsedRepairCents,
+            onConditionChange = onConditionChange,
+            onCategoryChange = onCategoryChange,
+            onAgeChange = onAgeChange,
+            onRepairChange = onRepairChange,
+            onNotesChange = onNotesChange,
+        )
+        AiDeltaSection(
+            isLoading = uiState.isAiLoading,
+            aiDraft = uiState.aiDraft,
+            onAnalyze = onAnalyze,
+            onApply = onApplyAi,
+        )
+        InspectorFooterActions(onDismiss = onDismiss, onSave = onSave)
     }
 }
 
