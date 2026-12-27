@@ -34,7 +34,7 @@
     <string name="summary_deductions">扣款总额</string>
     <string name="summary_net_refund">净退还金额</string>
     <string name="summary_balance_due">应付余额</string>
-    <string name="summary_progress_rooms">已审核 %1$s 间，共 %2$s 间</string>
+    <string name="summary_progress_rooms">已审核 %1$d 间，共 %2$d 间</string>
     <string name="phase_move_in">入住基准</string>
     <string name="phase_move_out">退房审核</string>
 

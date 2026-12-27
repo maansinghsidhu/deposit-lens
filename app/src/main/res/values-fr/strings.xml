@@ -128,7 +128,7 @@
     <string name="settings_privacy_policy">Politique de confidentialité</string>
 
     <string name="share_import_title">Importer une photo d\'état des lieux</string>
-    <string name="share_import_body">Attribuer %1$s image(s) à un emplacement avec hachage SHA-256 et horodatage.</string>
+    <string name="share_import_body">Attribuer %1$d image(s) à un emplacement avec hachage SHA-256 et horodatage.</string>
     <string name="share_import_slot_in">Emplacement Entrée</string>
     <string name="share_import_slot_out">Emplacement Sortie</string>
     <string name="share_import_confirm">Importer dans la pièce</string>

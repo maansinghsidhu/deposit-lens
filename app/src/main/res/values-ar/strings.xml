@@ -128,7 +128,7 @@
     <string name="settings_privacy_policy">سياسة الخصوصية</string>
 
     <string name="share_import_title">استيراد صورة المعاينة</string>
-    <string name="share_import_body">تعيين %1$s صور مشتركة إلى خانة الغرفة مع الهاش التلقائي SHA-256 والطابع الزمني.</string>
+    <string name="share_import_body">تعيين %1$d صور مشتركة إلى خانة الغرفة مع الهاش التلقائي SHA-256 والطابع الزمني.</string>
     <string name="share_import_slot_in">خانة الاستلام</string>
     <string name="share_import_slot_out">خانة الإخلاء</string>
     <string name="share_import_confirm">استيراد إلى الغرفة</string>
