@@ -1,0 +1,18 @@
+DepositLens helps landlords, property managers, and tenants document rental condition at move-in and move-out with side-by-side photo proof, normal-wear depreciation proration, and clear security deposit deduction reports.
+
+WHY DEPOSITLENS
+Most property inspection apps lock basic reports behind per-inspection credits or rigid checklists that break offline in basements and garages. DepositLens works 100% offline with zero forced login, customizable rooms, and transparent depreciation math.
+
+FREE OFFLINE FEATURES
+• Side-by-Side Diff Timeline & Bottom-Sheet Room Inspector
+• Interactive Split-Curtain Slider & Ghost-Overlay Alignment Canvas
+• Automatic SHA-256 Photo Hashing & Visible Date/Time Watermark Stamp
+• Normal-Wear Depreciation Calculator (Paint 3 yr, Carpet 5 yr, Fixtures 7 yr, Appliances 10 yr)
+• On-Screen Landlord & Tenant Signature Pad
+• Offline CSV (spreadsheet-safe) & Plain-Text Summary Exports
+• Android Share Sheet Receiver & Dynamic Unit App Shortcuts + Home Screen Widget
+
+DEPOSITLENS PRO (OPTIONAL UPGRADE)
+• AI Photo Delta Drafter (Gemini 2.5 Flash) to separate normal wear from repairable damage in neutral language
+• Court-Ready Side-by-Side PDF Condition Report with timestamps, hashes, and signatures
+• Optional Google Sign-In & Multi-Device Cloud Sync across landlord and manager devices

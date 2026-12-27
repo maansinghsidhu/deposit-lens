@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DepositLens</string>
+    <string name="shortcut_new_unit_short">Neue Einheit</string>
+    <string name="shortcut_new_unit_long">Übergabeeinheit erstellen</string>
+    <string name="shortcut_ledger_short">Protokoll</string>
+    <string name="shortcut_ledger_long">Abzugsprotokoll öffnen</string>
+    <string name="widget_description">Aktive Wohnungsabnahmen und Kautionsguthaben verfolgen.</string>
+    <string name="widget_title">DepositLens Abnahmen</string>
+    <string name="widget_active_units">%1$d aktive Einheiten</string>
+    <string name="widget_pending_audits">%1$d Räume ausstehend</string>
+    <string name="widget_net_refund">Nettorückzahlung: %1$s</string>
+    <string name="widget_open_app">Zeitstrahl öffnen</string>
+
+    <string name="masthead_subtitle">Einzug vs Auszug Nachweis</string>
+    <string name="action_new_unit">Neue Einheit</string>
+    <string name="action_add_room">Raum hinzufügen</string>
+    <string name="action_ledger">Protokoll &amp; Unterschrift</string>
+    <string name="action_settings">Pro &amp; Sync</string>
+    <string name="action_import_photo">Foto importieren</string>
+    <string name="action_capture_photo">Foto aufnehmen</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_save">Speichern</string>
+    <string name="action_create">Erstellen</string>
+    <string name="action_delete">Löschen</string>
+    <string name="action_close">Schließen</string>
+    <string name="action_retry">Wiederholen</string>
+    <string name="action_clear">Löschen</string>
+    <string name="action_export_csv">CSV exportieren</string>
+    <string name="action_export_text">Zusammenfassung teilen</string>
+    <string name="action_export_pdf">Gerichtsfester PDF-Bericht</string>
+
+    <string name="summary_deposit_held">Einbehaltene Kaution</string>
+    <string name="summary_deductions">Abzüge</string>
+    <string name="summary_net_refund">Nettorückzahlung</string>
+    <string name="summary_balance_due">Restbetrag fällig</string>
+    <string name="summary_progress_rooms">%1$d von %2$d Räumen geprüft</string>
+    <string name="phase_move_in">Einzugsbasis</string>
+    <string name="phase_move_out">Auszugsprüfung</string>
+
+    <string name="empty_units_title">Starten Sie Ihre erste Abnahme</string>
+    <string name="empty_units_body">Erfassen Sie Einzugsfotos, vergleichen Sie den Auszugszustand mit dem geteilten Schieberegler und berechnen Sie die normale Abnutzung offline.</string>
+    <string name="empty_units_cta">Übergabeeinheit erstellen</string>
+    <string name="empty_rooms_title">Noch keine Räume hinzugefügt</string>
+    <string name="empty_rooms_body">Fügen Sie Räume oder Vorlagen hinzu, um Wände, Böden und Geräte zu erfassen.</string>
+
+    <string name="unit_dialog_title">Neue Übergabeeinheit</string>
+    <string name="unit_field_name">Objekt- / Einheitsname</string>
+    <string name="unit_field_address">Straße und Hausnummer</string>
+    <string name="unit_field_tenant">Vollständiger Name des Mieters</string>
+    <string name="unit_field_deposit">Mietkaution ($)</string>
+    <string name="unit_field_move_in_date">Einzugsdatum</string>
+    <string name="unit_field_move_out_date">Auszugsdatum</string>
+    <string name="unit_error_name">Geben Sie einen Objekt- oder Einheitsnamen ein.</string>
+    <string name="unit_error_deposit">Geben Sie einen gültigen Kautionsbetrag ein.</string>
+    <string name="unit_archive_action">Einheit archivieren</string>
+    <string name="unit_delete_confirm_title">Übergabeeinheit löschen?</string>
+    <string name="unit_delete_confirm_body">Dadurch werden %1$s, alle verknüpften Fotos und Abzüge dauerhaft auf diesem Gerät entfernt.</string>
+
+    <string name="room_dialog_title">Benutzerdefinierten Raum hinzufügen</string>
+    <string name="room_field_name">Raumname</string>
+    <string name="room_field_item">Hauptprüfpunkt</string>
+    <string name="room_error_name">Geben Sie einen Raumamen ein.</string>
+    <string name="room_preset_living">Wohnzimmer</string>
+    <string name="room_preset_kitchen">Küche</string>
+    <string name="room_preset_bath">Hauptbadezimmer</string>
+    <string name="room_preset_bedroom">Schlafzimmer</string>
+
+    <string name="status_unchanged">Unverändert</string>
+    <string name="status_fair_wear">Normale Abnutzung</string>
+    <string name="status_tenant_damage">Mieterschaden</string>
+    <string name="status_missing">Fehlt</string>
+
+    <string name="inspector_title">Raum-Differenz-Inspektor</string>
+    <string name="inspector_curtain_hint">Schieberegler ziehen, um Einzug (links) und Auszug (rechts) zu vergleichen</string>
+    <string name="inspector_ghost_label">Überlagerungs-Deckkraft: %1$d%%</string>
+    <string name="inspector_move_in_photo">Einzugsfoto</string>
+    <string name="inspector_move_out_photo">Auszugsfoto</string>
+    <string name="inspector_photo_attached">SHA-256 verifiziert</string>
+    <string name="inspector_photo_missing">Kein Foto angehängt</string>
+    <string name="inspector_condition_label">Prüfzustand</string>
+    <string name="inspector_asset_category">Abschreibungsregel</string>
+    <string name="inspector_age_months">Alter des Elements (Monate)</string>
+    <string name="inspector_useful_life">Nutzungsdauer: %1$d J. (%2$d%% verbleibend)</string>
+    <string name="inspector_repair_cost">Reparatur- / Ersatzkosten ($)</string>
+    <string name="inspector_prorated_deduction">Anteiliger Abzug: %1$s</string>
+    <string name="inspector_notes_label">Zustandsnotizen</string>
+    <string name="inspector_ai_button">Neutralen Delta-Entwurf (KI)</string>
+    <string name="inspector_ai_pro_badge">Pro</string>
+    <string name="inspector_ai_loading">Analysiere Raumpaar...</string>
+    <string name="inspector_ai_offline_note">Determinöser Offline-Entwurf generiert.</string>
+    <string name="inspector_apply_ai">KI-Entwurf anwenden</string>
+
+    <string name="asset_paint">Innenanstrich (3 J.)</string>
+    <string name="asset_carpet">Teppich &amp; Unterlage (5 J.)</string>
+    <string name="asset_appliance">Haushaltsgerät (10 J.)</string>
+    <string name="asset_fixtures">Armaturen &amp; Beschläge (7 J.)</string>
+    <string name="asset_cleaning">Grundreinigung / Schlüssel (Keine Abschreibung)</string>
+
+    <string name="ledger_title">Kaution-Abzugsprotokoll</string>
+    <string name="ledger_itemized_section">Detaillierte Abzüge</string>
+    <string name="ledger_no_deductions">Keine anrechenbaren Mieterabzüge erfasst. Kaution vollständig rückzahlbar.</string>
+    <string name="ledger_signatures_section">Abnahmeprotokoll-Unterschrift</string>
+    <string name="ledger_landlord_sig">Unterschrift Vermieter / Inspektor</string>
+    <string name="ledger_tenant_sig">Unterschrift Mieter</string>
+    <string name="ledger_signed_at">Unterzeichnet am %1$s</string>
+    <string name="ledger_export_section">Berichte &amp; Exporte</string>
+    <string name="ledger_export_saved">Gespeichert unter %1$s</string>
+    <string name="ledger_pro_pdf_hint">Pro schaltet gerichtsfestes PDF mit Zeitstempeln und Unterschriften frei.</string>
+
+    <string name="settings_title">Pro-Modus &amp; Cloud-Sync</string>
+    <string name="settings_pro_active">DepositLens Pro Aktiv</string>
+    <string name="settings_free_active">Kostenlose Offline-Stufe</string>
+    <string name="settings_plan_monthly">Monatliches Pro — %1$s</string>
+    <string name="settings_plan_yearly">Jahres-Pro (Bester Wert) — %1$s</string>
+    <string name="settings_plan_lifetime">Unbegrenzter Lebenszeit-Zugang — %1$s</string>
+    <string name="settings_restore_purchases">Käufe wiederherstellen</string>
+    <string name="settings_pro_preview_label">Pro-Vorschau debuggen / testen</string>
+    <string name="settings_pro_preview_desc">Pro-Funktionen lokal für Offline-QA-Prüfung umschalten.</string>
+    <string name="settings_sync_section">Geräteübergreifende Synchronisierung</string>
+    <string name="settings_sign_in_google">Mit Google anmelden</string>
+    <string name="settings_sign_out">Abmelden</string>
+    <string name="settings_sync_now">Jetzt mit Cloud synchronisieren</string>
+    <string name="settings_signed_in_as">Angemeldet als %1$s</string>
+    <string name="settings_sync_local_only">Offline-Modus aktiv. Kernwerkzeuge benötigen kein Konto.</string>
+    <string name="settings_dynamic_color">Material You Dynamische Farbe</string>
+    <string name="settings_dynamic_color_desc">Hintergrundpalette statt Editorial Ink verwenden.</string>
+    <string name="settings_privacy_policy">Datenschutzrichtlinie</string>
+
+    <string name="share_import_title">Abnahmefoto importieren</string>
+    <string name="share_import_body">%1$d geteilte(s) Bild(er) einem Raumelement mit SHA-256-Hash &amp; Zeitstempel zuweisen.</string>
+    <string name="share_import_slot_in">Einzugsplatz</string>
+    <string name="share_import_slot_out">Auszugsplatz</string>
+    <string name="share_import_confirm">In Raum importieren</string>
+
+    <string name="error_generic">Aktion konnte nicht abgeschlossen werden. Bitte erneut versuchen.</string>
+    <string name="pro_locked_message">Upgrade auf DepositLens Pro schaltet KI-Delta-Entwürfe, Sync und Gerichts-PDFs frei.</string>
+</resources>

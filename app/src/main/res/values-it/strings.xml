@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DepositLens</string>
+    <string name="shortcut_new_unit_short">Nuova Unità</string>
+    <string name="shortcut_new_unit_long">Crea Unità di Riconsegna</string>
+    <string name="shortcut_ledger_short">Registro</string>
+    <string name="shortcut_ledger_long">Apri Registro Deduzioni</string>
+    <string name="widget_description">Traccia i turnover di riconsegna attivi e i saldi dei depositi rimborsabili.</string>
+    <string name="widget_title">Riconsegne DepositLens</string>
+    <string name="widget_active_units">%1$d unità attive</string>
+    <string name="widget_pending_audits">%1$d stanze in attesa di audit</string>
+    <string name="widget_net_refund">Rimborso netto: %1$s</string>
+    <string name="widget_open_app">Apri Cronologia</string>
+
+    <string name="masthead_subtitle">Registro Prove Ingresso vs Uscita</string>
+    <string name="action_new_unit">Nuova Unità</string>
+    <string name="action_add_room">Aggiungi Stanza</string>
+    <string name="action_ledger">Registro &amp; Firma</string>
+    <string name="action_settings">Pro &amp; Sincronizzazione</string>
+    <string name="action_import_photo">Importa Foto</string>
+    <string name="action_capture_photo">Scatta Foto</string>
+    <string name="action_cancel">Annulla</string>
+    <string name="action_save">Salva</string>
+    <string name="action_create">Crea</string>
+    <string name="action_delete">Elimina</string>
+    <string name="action_close">Chiudi</string>
+    <string name="action_retry">Riprova</string>
+    <string name="action_clear">Pulisci</string>
+    <string name="action_export_csv">Esporta CSV</string>
+    <string name="action_export_text">Condividi Riepilogo</string>
+    <string name="action_export_pdf">Rapporto PDF Tribunale</string>
+
+    <string name="summary_deposit_held">Deposito Trattenuto</string>
+    <string name="summary_deductions">Deduzioni</string>
+    <string name="summary_net_refund">Rimborso Netto</string>
+    <string name="summary_balance_due">Saldo Dovuto</string>
+    <string name="summary_progress_rooms">%1$d di %2$d stanze verificate</string>
+    <string name="phase_move_in">Baseline Ingresso</string>
+    <string name="phase_move_out">Audit Uscita</string>
+
+    <string name="empty_units_title">Inizia il Tuo Primo Turnover</string>
+    <string name="empty_units_body">Cattura le foto baseline d'ingresso, confronta la condizione d'uscita con la lente a tendina e calcola l'ammortamento per usura offline.</string>
+    <string name="empty_units_cta">Crea Unità di Riconsegna</string>
+    <string name="empty_rooms_title">Nessuna Stanza Aggiunta</string>
+    <string name="empty_rooms_body">Aggiungi stanze o modelli standard per tracciare la condizione di pareti, pavimenti ed elettrodomestici.</string>
+
+    <string name="unit_dialog_title">Nuova Unità di Riconsegna</string>
+    <string name="unit_field_name">Nome Proprietà / Unità</string>
+    <string name="unit_field_address">Indirizzo</string>
+    <string name="unit_field_tenant">Nome Completo Inquilino</string>
+    <string name="unit_field_deposit">Deposito Cauzionale ($)</string>
+    <string name="unit_field_move_in_date">Data Ingresso</string>
+    <string name="unit_field_move_out_date">Data Uscita</string>
+    <string name="unit_error_name">Inserisci il nome della proprietà o unità.</string>
+    <string name="unit_error_deposit">Inserisci un importo di deposito valido.</string>
+    <string name="unit_archive_action">Archivia Unità</string>
+    <string name="unit_delete_confirm_title">Eliminare Unità di Riconsegna?</string>
+    <string name="unit_delete_confirm_body">Questa azione rimuove permanentemente %1$s, tutte le foto associate e i registri delle deduzioni su questo dispositivo.</string>
+
+    <string name="room_dialog_title">Aggiungi Stanza Personalizzata</string>
+    <string name="room_field_name">Nome Stanza</string>
+    <string name="room_field_item">Elemento di Ispezione Principale</string>
+    <string name="room_error_name">Inserisci il nome della stanza.</string>
+    <string name="room_preset_living">Soggiorno</string>
+    <string name="room_preset_kitchen">Cucina</string>
+    <string name="room_preset_bath">Bagno Principale</string>
+    <string name="room_preset_bedroom">Camera da Letto</string>
+
+    <string name="status_unchanged">Invariato</string>
+    <string name="status_fair_wear">Usura Normale</string>
+    <string name="status_tenant_damage">Danno Inquilino</string>
+    <string name="status_missing">Mancante</string>
+
+    <string name="inspector_title">Ispettore Diff Stanze</string>
+    <string name="inspector_curtain_hint">Trascina la tendina in orizzontale per confrontare Ingresso (sinistra) vs Uscita (destra)</string>
+    <string name="inspector_ghost_label">Opacità Overlay Fantasma: %1$d%%</string>
+    <string name="inspector_move_in_photo">Foto Ingresso</string>
+    <string name="inspector_move_out_photo">Foto Uscita</string>
+    <string name="inspector_photo_attached">SHA-256 Verificato</string>
+    <string name="inspector_photo_missing">Nessuna foto allegata</string>
+    <string name="inspector_condition_label">Condizione Audit</string>
+    <string name="inspector_asset_category">Regola Ammortamento Bene</string>
+    <string name="inspector_age_months">Età Bene (Mesi)</string>
+    <string name="inspector_useful_life">Vita Utile: %1$d anni (%2$d%% residuo)</string>
+    <string name="inspector_repair_cost">Costo Riparazione / Sostituzione ($)</string>
+    <string name="inspector_prorated_deduction">Deduzione Pro-rata: %1$s</string>
+    <string name="inspector_notes_label">Note Condizione</string>
+    <string name="inspector_ai_button">Bozza Delta Neutro (IA)</string>
+    <string name="inspector_ai_pro_badge">Pro</string>
+    <string name="inspector_ai_loading">Analisi coppia stanze in corso...</string>
+    <string name="inspector_ai_offline_note">Bozza deterministica offline generata.</string>
+    <string name="inspector_apply_ai">Applica Bozza IA</string>
+
+    <string name="asset_paint">Pittura Interni (3 anni)</string>
+    <string name="asset_carpet">Moquette &amp; Sottofondo (5 anni)</string>
+    <string name="asset_appliance">Elettrodomestico (10 anni)</string>
+    <string name="asset_fixtures">Infissi &amp; Hardware (7 anni)</string>
+    <string name="asset_cleaning">Pulizia Profonda / Chiavi (Senza prorata)</string>
+
+    <string name="ledger_title">Registro Deposito Cauzionale</string>
+    <string name="ledger_itemized_section">Deduzioni Analitiche</string>
+    <string name="ledger_no_deductions">Nessuna deduzione addebitabile all'inquilino registrata. Intero deposito rimborsabile.</string>
+    <string name="ledger_signatures_section">Firma di Sopralluogo</string>
+    <string name="ledger_landlord_sig">Firma Locatore / Ispettore</string>
+    <string name="ledger_tenant_sig">Firma Inquilino</string>
+    <string name="ledger_signed_at">Firmato il %1$s</string>
+    <string name="ledger_export_section">Rapporti &amp; Esportazioni</string>
+    <string name="ledger_export_saved">Salvato in %1$s</string>
+    <string name="ledger_pro_pdf_hint">Pro sblocca il PDF per il Tribunale con timestamp e firme affiancati.</string>
+
+    <string name="settings_title">Piano Pro &amp; Sincronizzazione Cloud</string>
+    <string name="settings_pro_active">DepositLens Pro Attivo</string>
+    <string name="settings_free_active">Livello Offline Gratuito</string>
+    <string name="settings_plan_monthly">Pro Mensile â€” %1$s</string>
+    <string name="settings_plan_yearly">Pro Annuale (Miglior Valore) â€” %1$s</string>
+    <string name="settings_plan_lifetime">Sblocco a Vita â€” %1$s</string>
+    <string name="settings_restore_purchases">Ripristina Acquisti</string>
+    <string name="settings_pro_preview_label">Debug / Test Anteprima Pro</string>
+    <string name="settings_pro_preview_desc">Attiva le funzionalità Pro localmente per la verifica QA offline.</string>
+    <string name="settings_sync_section">Sincronizzazione Cloud Multi-Dispositivo</string>
+    <string name="settings_sign_in_google">Accedi con Google</string>
+    <string name="settings_sign_out">Disconnetti</string>
+    <string name="settings_sync_now">Sincronizza con Cloud Ora</string>
+    <string name="settings_signed_in_as">Accesso effettuato come %1$s</string>
+    <string name="settings_sync_local_only">Modalità offline attiva. Gli strumenti di ispezione principali non richiedono account.</string>
+    <string name="settings_dynamic_color">Colore Dinamico Material You</string>
+    <string name="settings_dynamic_color_desc">Usa la palette dello sfondo anziché Editorial Ink.</string>
+    <string name="settings_privacy_policy">Informativa sulla Privacy</string>
+
+    <string name="share_import_title">Importa Foto Sopralluogo</string>
+    <string name="share_import_body">Assegna %1$d immagine/i condivisa/e a uno slot stanza con hash SHA-256 e timestamp automatici.</string>
+    <string name="share_import_slot_in">Slot Ingresso</string>
+    <string name="share_import_slot_out">Slot Uscita</string>
+    <string name="share_import_confirm">Importa nella Stanza</string>
+
+    <string name="error_generic">Impossibile completare l'azione. Riprova.</string>
+    <string name="pro_locked_message">Aggiorna a DepositLens Pro per sbloccare la bozza delta foto IA, la sincronizzazione cloud e le esportazioni PDF per il tribunale.</string>
+</resources>

@@ -1,0 +1,1 @@
+Rilascio iniziale di DepositLens v1.0.0.

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="new_unit"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_new_unit_short"
+        android:shortcutLongLabel="@string/shortcut_new_unit_long">
+        <intent
+            android:action="com.northfield.depositlens.ACTION_NEW_UNIT"
+            android:targetPackage="com.northfield.depositlens"
+            android:targetClass="com.northfield.depositlens.MainActivity" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="open_ledger"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/shortcut_ledger_short"
+        android:shortcutLongLabel="@string/shortcut_ledger_long">
+        <intent
+            android:action="com.northfield.depositlens.ACTION_OPEN_LEDGER"
+            android:targetPackage="com.northfield.depositlens"
+            android:targetClass="com.northfield.depositlens.MainActivity" />
+    </shortcut>
+</shortcuts>

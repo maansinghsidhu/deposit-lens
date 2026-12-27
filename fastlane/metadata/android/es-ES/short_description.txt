@@ -1,0 +1,1 @@
+Pruebas de entrada vs salida y cálculo justo de deducciones de depósito.

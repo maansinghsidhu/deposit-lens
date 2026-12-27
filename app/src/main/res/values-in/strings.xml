@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DepositLens</string>
+    <string name="shortcut_new_unit_short">Unit Baru</string>
+    <string name="shortcut_new_unit_long">Buat Unit Turnover</string>
+    <string name="shortcut_ledger_short">Buku Besar</string>
+    <string name="shortcut_ledger_long">Buka Buku Potongan</string>
+    <string name="widget_description">Lacak turnover keluar dan saldo deposit yang dapat dikembalikan.</string>
+    <string name="widget_title">Turnover DepositLens</string>
+    <string name="widget_active_units">%1$d unit aktif</string>
+    <string name="widget_pending_audits">%1$d ruangan belum diaudit</string>
+    <string name="widget_net_refund">Pengembalian bersih: %1$s</string>
+    <string name="widget_open_app">Buka Timeline</string>
+
+    <string name="masthead_subtitle">Buku Bukti Masuk vs Keluar</string>
+    <string name="action_new_unit">Unit Baru</string>
+    <string name="action_add_room">Tambah Ruangan</string>
+    <string name="action_ledger">Buku &amp; Tanda Tangan</string>
+    <string name="action_settings">Pro &amp; Sinkronisasi</string>
+    <string name="action_import_photo">Impor Foto</string>
+    <string name="action_capture_photo">Ambil Foto</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_save">Simpan</string>
+    <string name="action_create">Buat</string>
+    <string name="action_delete">Hapus</string>
+    <string name="action_close">Tutup</string>
+    <string name="action_retry">Coba Lagi</string>
+    <string name="action_clear">Bersihkan</string>
+    <string name="action_export_csv">Ekspor CSV</string>
+    <string name="action_export_text">Bagikan Ringkasan</string>
+    <string name="action_export_pdf">Laporan PDF Pengadilan</string>
+
+    <string name="summary_deposit_held">Deposit Dipegang</string>
+    <string name="summary_deductions">Potongan</string>
+    <string name="summary_net_refund">Pengembalian Bersih</string>
+    <string name="summary_balance_due">Saldo Terutang</string>
+    <string name="summary_progress_rooms">%1$d dari %2$d ruangan diaudit</string>
+    <string name="phase_move_in">Dasar Masuk (Move-In)</string>
+    <string name="phase_move_out">Audit Keluar (Move-Out)</string>
+
+    <string name="empty_units_title">Mulai Turnover Properti Pertama Anda</string>
+    <string name="empty_units_body">Ambil foto dasar masuk, bandingkan kondisi keluar dengan lensa tirai belah, dan hitung penyusutan wajar secara offline.</string>
+    <string name="empty_units_cta">Buat Unit Turnover</string>
+    <string name="empty_rooms_title">Belum Ada Ruangan</string>
+    <string name="empty_rooms_body">Tambahkan ruangan atau templat standar untuk melacak kondisi dinding, lantai, dan peralatan.</string>
+
+    <string name="unit_dialog_title">Unit Turnover Baru</string>
+    <string name="unit_field_name">Nama Properti / Unit</string>
+    <string name="unit_field_address">Alamat Jalan</string>
+    <string name="unit_field_tenant">Nama Lengkap Penyewa</string>
+    <string name="unit_field_deposit">Deposit Keamanan ($)</string>
+    <string name="unit_field_move_in_date">Tanggal Masuk</string>
+    <string name="unit_field_move_out_date">Tanggal Keluar</string>
+    <string name="unit_error_name">Masukkan nama properti atau unit.</string>
+    <string name="unit_error_deposit">Masukkan jumlah deposit yang valid.</string>
+    <string name="unit_archive_action">Arsipkan Unit</string>
+    <string name="unit_delete_confirm_title">Hapus Unit Turnover?</string>
+    <string name="unit_delete_confirm_body">Tindakan ini menghapus permanen %1$s, semua foto terkait, dan catatan potongan di perangkat ini.</string>
+
+    <string name="room_dialog_title">Tambah Ruangan Kustom</string>
+    <string name="room_field_name">Nama Ruangan</string>
+    <string name="room_field_item">Item Inspeksi Utama</string>
+    <string name="room_error_name">Masukkan nama ruangan.</string>
+    <string name="room_preset_living">Ruang Keluarga</string>
+    <string name="room_preset_kitchen">Dapur</string>
+    <string name="room_preset_bath">Kamar Mandi Utama</string>
+    <string name="room_preset_bedroom">Kamar Tidur</string>
+
+    <string name="status_unchanged">Tidak Berubah</string>
+    <string name="status_fair_wear">Keausan Wajar</string>
+    <string name="status_tenant_damage">Kerusakan Penyewa</string>
+    <string name="status_missing">Hilang</string>
+
+    <string name="inspector_title">Inspektur Perbandingan Ruangan</string>
+    <string name="inspector_curtain_hint">Seret tirai secara horizontal untuk membandingkan Masuk (kiri) vs Keluar (kanan)</string>
+    <string name="inspector_ghost_label">Opasitas Lapisan Bayangan: %1$d%%</string>
+    <string name="inspector_move_in_photo">Foto Masuk</string>
+    <string name="inspector_move_out_photo">Foto Keluar</string>
+    <string name="inspector_photo_attached">SHA-256 Terverifikasi</string>
+    <string name="inspector_photo_missing">Tidak ada foto dilampirkan</string>
+    <string name="inspector_condition_label">Kondisi Audit</string>
+    <string name="inspector_asset_category">Aturan Penyusutan Aset</string>
+    <string name="inspector_age_months">Usia Aset (Bulan)</string>
+    <string name="inspector_useful_life">Masa Manfaat: %1$d thn (%2$d%% tersisa)</string>
+    <string name="inspector_repair_cost">Biaya Perbaikan / Penggantian ($)</string>
+    <string name="inspector_prorated_deduction">Potongan Prorata: %1$s</string>
+    <string name="inspector_notes_label">Catatan Kondisi</string>
+    <string name="inspector_ai_button">Draf Delta Netral (AI)</string>
+    <string name="inspector_ai_pro_badge">Pro</string>
+    <string name="inspector_ai_loading">Menganalisis pasang ruangan...</string>
+    <string name="inspector_ai_offline_note">Draf deterministik offline dibuat.</string>
+    <string name="inspector_apply_ai">Terapkan Draf AI</string>
+
+    <string name="asset_paint">Cat Interior (3 thn)</string>
+    <string name="asset_carpet">Karpet &amp; Alas (5 thn)</string>
+    <string name="asset_appliance">Peralatan Rumah (10 thn)</string>
+    <string name="asset_fixtures">Perlengkapan &amp; Perangkat Keras (7 thn)</string>
+    <string name="asset_cleaning">Pembersihan Mendalam / Kunci (Tanpa prorata)</string>
+
+    <string name="ledger_title">Buku Besar Deposit Keamanan</string>
+    <string name="ledger_itemized_section">Potongan Terperinci</string>
+    <string name="ledger_no_deductions">Tidak ada potongan penyewa yang dapat dikenakan biaya. Deposit penuh dapat dikembalikan.</string>
+    <string name="ledger_signatures_section">Tanda Tangan Walkthrough</string>
+    <string name="ledger_landlord_sig">Tanda Tangan Pemilik / Inspektur</string>
+    <string name="ledger_tenant_sig">Tanda Tangan Penyewa</string>
+    <string name="ledger_signed_at">Ditandatangani %1$s</string>
+    <string name="ledger_export_section">Laporan &amp; Ekspor</string>
+    <string name="ledger_export_saved">Disimpan ke %1$s</string>
+    <string name="ledger_pro_pdf_hint">Pro membuka PDF Siap Pengadilan dengan stempel waktu &amp; tanda tangan berdampingan.</string>
+
+    <string name="settings_title">Paket Pro &amp; Sinkronisasi Cloud</string>
+    <string name="settings_pro_active">DepositLens Pro Aktif</string>
+    <string name="settings_free_active">Tingkat Offline Gratis</string>
+    <string name="settings_plan_monthly">Pro Bulanan — %1$s</string>
+    <string name="settings_plan_yearly">Pro Tahunan (Nilai Terbaik) — %1$s</string>
+    <string name="settings_plan_lifetime">Buka Kunci Seumur Hidup — %1$s</string>
+    <string name="settings_restore_purchases">Pulihkan Pembelian</string>
+    <string name="settings_pro_preview_label">Debug / Uji Pratinjau Pro</string>
+    <string name="settings_pro_preview_desc">Alihkan fitur Pro secara lokal untuk verifikasi QA offline.</string>
+    <string name="settings_sync_section">Sinkronisasi Penyewa Multi-Perangkat</string>
+    <string name="settings_sign_in_google">Masuk dengan Google</string>
+    <string name="settings_sign_out">Keluar</string>
+    <string name="settings_sync_now">Sinkronkan ke Cloud Sekarang</string>
+    <string name="settings_signed_in_as">Masuk sebagai %1$s</string>
+    <string name="settings_sync_local_only">Mode offline aktif. Alat inspeksi inti tidak butuh akun.</string>
+    <string name="settings_dynamic_color">Warna Dinamis Material You</string>
+    <string name="settings_dynamic_color_desc">Gunakan palet wallpaper alih-alih Editorial Ink.</string>
+    <string name="settings_privacy_policy">Kebijakan Privasi</string>
+
+    <string name="share_import_title">Impor Foto Walkthrough</string>
+    <string name="share_import_body">Tetapkan %1$d gambar bersama ke slot ruangan dengan hash SHA-256 &amp; stempel waktu otomatis.</string>
+    <string name="share_import_slot_in">Slot Masuk</string>
+    <string name="share_import_slot_out">Slot Keluar</string>
+    <string name="share_import_confirm">Impor ke Ruangan</string>
+
+    <string name="error_generic">Tidak dapat menyelesaikan tindakan. Silakan coba lagi.</string>
+    <string name="pro_locked_message">Tingkatkan ke DepositLens Pro untuk membuka draf delta foto AI, sinkronisasi cloud, dan ekspor PDF pengadilan.</string>
+</resources>

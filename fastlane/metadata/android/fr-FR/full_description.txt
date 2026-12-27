@@ -1,0 +1,15 @@
+DepositLens aide les propriétaires et locataires à documenter l\'état des lieux d\'entrée et de sortie avec des preuves photo côte à côte, le calcul de la décote d\'usure normale et un registre de dépôt clair.
+
+FONCTIONNALITÉS GRATUITES :
+• Chronologie comparative et inspecteur de pièces
+• Curseur de séparation et calque fantôme d\'alignement
+• Hachage SHA-256 automatique et filigrane temporel sur les photos
+• Calculateur de décote d\'usure normale (peinture 3 ans, moquette 5 ans, électroménager 10 ans)
+• Écran de signature numérique pour propriétaire et locataire
+• Export CSV et résumés texte hors ligne
+• Raccourcis dynamiques et widget Android
+
+DEPOSITLENS PRO :
+• Rédaction de delta photo par IA (Gemini Flash) pour séparer usure normale et dégradations
+• Rapport PDF judiciaire côte à côte avec horodatages et signatures
+• Synchronisation Cloud Google facultative

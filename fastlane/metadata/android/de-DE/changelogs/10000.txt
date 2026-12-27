@@ -1,0 +1,6 @@
+Erste Veröffentlichung von DepositLens v1.0.0:
+• Seite-an-Seite Einzug vs Auszug Vergleich und Schieberegler
+• Geister-Überlagerung und automatische SHA-256 Zeitstempel
+• Abschreibungs-Engine für normale Abnutzung und Abzugsprotokoll
+• Duales Unterschriftenfeld und CSV/Text/PDF-Exporte
+• Pro KI-Delta-Entwürfe und optionaler Cloud-Sync

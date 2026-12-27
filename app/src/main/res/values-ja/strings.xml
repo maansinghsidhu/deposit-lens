@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DepositLens</string>
+    <string name="shortcut_new_unit_short">新規ユニット</string>
+    <string name="shortcut_new_unit_long">退去点検ユニットを作成</string>
+    <string name="shortcut_ledger_short">台帳</string>
+    <string name="shortcut_ledger_long">控除台帳を開く</string>
+    <string name="widget_description">進行中の退去点検と返金可能な敷金残高を追跡します。</string>
+    <string name="widget_title">DepositLens 点検</string>
+    <string name="widget_active_units">アクティブ: %1$d件</string>
+    <string name="widget_pending_audits">監査待ち: %1$d部屋</string>
+    <string name="widget_net_refund">差引返金額: %1$s</string>
+    <string name="widget_open_app">タイムラインを開く</string>
+
+    <string name="masthead_subtitle">入居時 vs 退去時 証拠台帳</string>
+    <string name="action_new_unit">新規ユニット</string>
+    <string name="action_add_room">部屋を追加</string>
+    <string name="action_ledger">台帳 &amp; 署名</string>
+    <string name="action_settings">Pro &amp; 同期</string>
+    <string name="action_import_photo">写真をインポート</string>
+    <string name="action_capture_photo">写真を撮影</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_save">保存</string>
+    <string name="action_create">作成</string>
+    <string name="action_delete">削除</string>
+    <string name="action_close">閉じる</string>
+    <string name="action_retry">再試行</string>
+    <string name="action_clear">クリア</string>
+    <string name="action_export_csv">CSVエクスポート</string>
+    <string name="action_export_text">概要を共有</string>
+    <string name="action_export_pdf">裁判所用PDFレポート</string>
+
+    <string name="summary_deposit_held">預かり敷金</string>
+    <string name="summary_deductions">控除額</string>
+    <string name="summary_net_refund">差引返金額</string>
+    <string name="summary_balance_due">請求残高</string>
+    <string name="summary_progress_rooms">%2$d部屋中 %1$d部屋監査済み</string>
+    <string name="phase_move_in">入居時ベースライン</string>
+    <string name="phase_move_out">退去時監査</string>
+
+    <string name="empty_units_title">最初のプロパティ退去点検を開始</string>
+    <string name="empty_units_body">入居時のベースライン写真を撮影し、スプリットカーテンレンズで退去時の状態を比較、オフラインで経年変化を計算します。</string>
+    <string name="empty_units_cta">退去点検ユニットを作成</string>
+    <string name="empty_rooms_title">部屋が追加されていません</string>
+    <string name="empty_rooms_body">部屋や標準テンプレートを追加して、壁、床、設備のコンディションを追跡します。</string>
+
+    <string name="unit_dialog_title">新規退去点検ユニット</string>
+    <string name="unit_field_name">物件名 / ユニット名</string>
+    <string name="unit_field_address">所在地</string>
+    <string name="unit_field_tenant">入居者氏名</string>
+    <string name="unit_field_deposit">敷金 ($)</string>
+    <string name="unit_field_move_in_date">入居日</string>
+    <string name="unit_field_move_out_date">退去日</string>
+    <string name="unit_error_name">物件名またはユニット名を入力してください。</string>
+    <string name="unit_error_deposit">有効な敷金金額を入力してください。</string>
+    <string name="unit_archive_action">ユニットをアーカイブ</string>
+    <string name="unit_delete_confirm_title">退去点検ユニットを削除しますか？</string>
+    <string name="unit_delete_confirm_body">このデバイス上の %1$s、すべてのペア写真、および控除記録が完全に削除されます。</string>
+
+    <string name="room_dialog_title">カスタムルームを追加</string>
+    <string name="room_field_name">部屋名</string>
+    <string name="room_field_item">主な点検項目</string>
+    <string name="room_error_name">部屋名を入力してください。</string>
+    <string name="room_preset_living">リビングルーム</string>
+    <string name="room_preset_kitchen">キッチン</string>
+    <string name="room_preset_bath">メインバスルーム</string>
+    <string name="room_preset_bedroom">寝室</string>
+
+    <string name="status_unchanged">変更なし</string>
+    <string name="status_fair_wear">通常損耗</string>
+    <string name="status_tenant_damage">借主過失損耗</string>
+    <string name="status_missing">紛失・欠落</string>
+
+    <string name="inspector_title">ルーム差分インスペクター</string>
+    <string name="inspector_curtain_hint">カーテンを左右にドラッグして入居時（左）と退去時（右）を比較</string>
+    <string name="inspector_ghost_label">ゴーストオーバーレイ不透明度: %1$d%%</string>
+    <string name="inspector_move_in_photo">入居時写真</string>
+    <string name="inspector_move_out_photo">退去時写真</string>
+    <string name="inspector_photo_attached">SHA-256検証済み</string>
+    <string name="inspector_photo_missing">写真未添付</string>
+    <string name="inspector_condition_label">監査コンディション</string>
+    <string name="inspector_asset_category">減価償却資産ルール</string>
+    <string name="inspector_age_months">資産経過月数 (月)</string>
+    <string name="inspector_useful_life">耐用年数: %1$d年 (残存 %2$d%%)</string>
+    <string name="inspector_repair_cost">修理・交換費用 ($)</string>
+    <string name="inspector_prorated_deduction">按分控除額: %1$s</string>
+    <string name="inspector_notes_label">コンディション備考</string>
+    <string name="inspector_ai_button">中立的デルタ案を作成 (AI)</string>
+    <string name="inspector_ai_pro_badge">Pro</string>
+    <string name="inspector_ai_loading">部屋のペアを分析中...</string>
+    <string name="inspector_ai_offline_note">オフライン決定論的ドラフトを生成しました。</string>
+    <string name="inspector_apply_ai">AIドラフトを適用</string>
+
+    <string name="asset_paint">内装塗装 (3年)</string>
+    <string name="asset_carpet">カーペット＆パッド (5年)</string>
+    <string name="asset_appliance">家電製品 (10年)</string>
+    <string name="asset_fixtures">建具・ハードウェア (7年)</string>
+    <string name="asset_cleaning">ハウスクリーニング / 鍵 (按分なし)</string>
+
+    <string name="ledger_title">敷金精算台帳</string>
+    <string name="ledger_itemized_section">項目別控除</string>
+    <string name="ledger_no_deductions">借主負担の控除項目はありません。敷金全額が返金対象です。</string>
+    <string name="ledger_signatures_section">立ち会い署名</string>
+    <string name="ledger_landlord_sig">貸主 / インスペクター署名</string>
+    <string name="ledger_tenant_sig">借主署名</string>
+    <string name="ledger_signed_at">署名日時: %1$s</string>
+    <string name="ledger_export_section">レポート &amp; エクスポート</string>
+    <string name="ledger_export_saved">%1$s に保存されました</string>
+    <string name="ledger_pro_pdf_hint">Proでは、タイムスタンプと署名付きの裁判所提出用PDFが解放されます。</string>
+
+    <string name="settings_title">Proプラン &amp; クラウド同期</string>
+    <string name="settings_pro_active">DepositLens Pro アクティブ</string>
+    <string name="settings_free_active">無料オフラインプラン</string>
+    <string name="settings_plan_monthly">月額Pro â€” %1$s</string>
+    <string name="settings_plan_yearly">年額Pro (ベストバリュー) â€” %1$s</string>
+    <string name="settings_plan_lifetime">買い切り版 â€” %1$s</string>
+    <string name="settings_restore_purchases">購入履歴を復元</string>
+    <string name="settings_pro_preview_label">デバッグ / Proプレビューテスト</string>
+    <string name="settings_pro_preview_desc">オフラインQA検証用にローカルでPro機能を切り替えます。</string>
+    <string name="settings_sync_section">マルチデバイス間クラウド同期</string>
+    <string name="settings_sign_in_google">Googleでサインイン</string>
+    <string name="settings_sign_out">サインアウト</string>
+    <string name="settings_sync_now">今すぐクラウドと同期</string>
+    <string name="settings_signed_in_as">%1$s としてサインイン中</string>
+    <string name="settings_sync_local_only">オフラインモード有効。コア検査ツールにアカウントは不要です。</string>
+    <string name="settings_dynamic_color">Material You ダイナミックカラー</string>
+    <string name="settings_dynamic_color_desc">Editorial Inkの代わりに壁紙のパレットを使用します。</string>
+    <string name="settings_privacy_policy">プライバシーポリシー</string>
+
+    <string name="share_import_title">点検写真をインポート</string>
+    <string name="share_import_body">共有された %1$d枚の画像を、自動SHA-256ハッシュ &amp; タイムスタンプ付きで部屋のスロットに割り当てます。</string>
+    <string name="share_import_slot_in">入居スロット</string>
+    <string name="share_import_slot_out">退去スロット</string>
+    <string name="share_import_confirm">部屋にインポート</string>
+
+    <string name="error_generic">アクションを完了できませんでした。再試行してください。</string>
+    <string name="pro_locked_message">DepositLens Proにアップグレードして、AI写真デルタドラフト、クラウド同期、裁判所用PDFエクスポートを有効にしてください。</string>
+</resources>

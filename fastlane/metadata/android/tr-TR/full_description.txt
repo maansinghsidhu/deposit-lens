@@ -1,0 +1,18 @@
+DepositLens, ev sahiplerinin, mülk yöneticilerinin ve kiracıların kiralık mülk durumunu giriş ve çıkışta yan yana fotoğraf kanıtı, normal eskime payı orantılaması ve net güvence bedeli kesinti raporlarıyla belgelemesine yardımcı olur.
+
+NEDEN DEPOSITLENS?
+Çoğu mülk denetim uygulaması, temel raporları denetim başına kredi veya bodrum katlarında ve garajlarda çevrimdışı çalışmayan katı kontrol listeleri arkasında kilitler. DepositLens; zorunlu oturum açma olmaksızın, özelleştirilebilir odalar ve şeffaf amortisman hesaplamalarıyla %100 çevrimdışı çalışır.
+
+ÜCRETSİZ ÇEVRİMDIŞI ÖZELLİKLER
+• Yan Yana Fark Zaman Çizelgesi ve Alt Sayfa Oda Denetçisi
+• Etkileşimli Bölünmüş Perde Kaydırıcısı ve Hayalet Katman Hizalama Tuvali
+• Otomatik SHA-256 Fotoğraf Hash\'i ve Görünür Tarih/Saat Filigran Damgası
+• Normal Eskime Amortisman Hesaplayıcısı (Boya 3 yıl, Halı 5 yıl, Armatürler 7 yıl, Beyaz Eşya 10 yıl)
+• Ekran Üzerinde Ev Sahibi ve Kiracı İmza Paneli
+• Çevrimdışı CSV (tablo güvenli) ve Düz Metin Özet Dışa Aktarımları
+• Android Paylaşım Sayfası Alıcısı ve Dinamik Birim Uygulama Kısayolları + Ana Ekran Widget\'ı
+
+DEPOSITLENS PRO (İSTEĞE BAĞLI YÜKSELTME)
+• Doğal dilde normal eskimeyi onarılabilir hasardan ayırmak için AI Fotoğraf Fark Taslakçısı (Gemini 2.5 Flash)
+• Zaman damgaları, hash\'ler ve imzalarla Mahkemeye Hazır Yan Yana PDF Durum Raporu
+• Ev sahibi ve yönetici cihazları arasında İsteğe Bağlı Google ile Giriş ve Çoklu Cihaz Bulut Senkronizasyonu

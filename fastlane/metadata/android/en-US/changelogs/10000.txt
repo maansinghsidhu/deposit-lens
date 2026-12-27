@@ -1,0 +1,6 @@
+Initial release of DepositLens v1.0.0:
+• Side-by-side Move-In vs Move-Out Diff Timeline & Split-Curtain Canvas
+• Ghost-overlay photo alignment + automatic SHA-256 & timestamp watermarks
+• Normal-wear depreciation proration & security deposit deduction ledger
+• Dual Landlord/Tenant signature pad & CSV/Text/PDF exports
+• Optional Pro AI photo delta drafter & multi-device cloud sync

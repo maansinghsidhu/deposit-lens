@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DepositLens</string>
+    <string name="shortcut_new_unit_short">وحدة جديدة</string>
+    <string name="shortcut_new_unit_long">إنشاء وحدة تسليم</string>
+    <string name="shortcut_ledger_short">سجل الخصم</string>
+    <string name="shortcut_ledger_long">فتح سجل الخصومات</string>
+    <string name="widget_description">تتبع عمليات تسليم الوحدات النشطة وأرصدة الودائع القابلة للاسترداد.</string>
+    <string name="widget_title">ودائع DepositLens</string>
+    <string name="widget_active_units">%1$d وحدات نشطة</string>
+    <string name="widget_pending_audits">%1$d غرف في انتظار التدقيق</string>
+    <string name="widget_net_refund">صافي الاسترداد: %1$s</string>
+    <string name="widget_open_app">فتح الجدول الزمني</string>
+
+    <string name="masthead_subtitle">سجل إثبات التسليم عند الاستلام والإخلاء</string>
+    <string name="action_new_unit">وحدة جديدة</string>
+    <string name="action_add_room">إضافة غرفة</string>
+    <string name="action_ledger">السجل والتوقيعات</string>
+    <string name="action_settings">الإصدار الاحترافي والمزامنة</string>
+    <string name="action_import_photo">استيراد صورة</string>
+    <string name="action_capture_photo">التقاط صورة</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_create">إنشاء</string>
+    <string name="action_delete">حذف</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_retry">إعادة المحاولة</string>
+    <string name="action_clear">مسح</string>
+    <string name="action_export_csv">تصدير CSV</string>
+    <string name="action_export_text">مشاركة الملخص</string>
+    <string name="action_export_pdf">تقرير PDF للمحكمة</string>
+
+    <string name="summary_deposit_held">الوديعة المحتجزة</string>
+    <string name="summary_deductions">الخصومات</string>
+    <string name="summary_net_refund">صافي الاسترداد</string>
+    <string name="summary_balance_due">الرصيد المستحق</string>
+    <string name="summary_progress_rooms">تم تدقيق %1$d من أصل %2$d غرف</string>
+    <string name="phase_move_in">خط الأساس عند الاستلام</string>
+    <string name="phase_move_out">تدقيق الإخلاء</string>
+
+    <string name="empty_units_title">ابدأ أول تسليم للعقار</string>
+    <string name="empty_units_body">التقط صور خط الأساس عند الاستلام، قارن حالة الإخلاء باستخدام عدسة الستائر المقسمة، واحسب الإهلاك العادل بدون إنترنت.</string>
+    <string name="empty_units_cta">إنشاء وحدة تسليم</string>
+    <string name="empty_rooms_title">لم تتم إضافة أي غرف بعد</string>
+    <string name="empty_rooms_body">أضف غرفاً أو قوالب قياسية لتتبع حالة الجدران، الأرضيات، والأجهزة.</string>
+
+    <string name="unit_dialog_title">وحدة تسليم جديدة</string>
+    <string name="unit_field_name">اسم العقار / الوحدة</string>
+    <string name="unit_field_address">عنوان الشارع</string>
+    <string name="unit_field_tenant">اسم المستأجر الكامل</string>
+    <string name="unit_field_deposit">الوديعة التأمينية ($)</string>
+    <string name="unit_field_move_in_date">تاريخ الاستلام</string>
+    <string name="unit_field_move_out_date">تاريخ الإخلاء</string>
+    <string name="unit_error_name">أدخل اسم العقار أو الوحدة.</string>
+    <string name="unit_error_deposit">أدخل مبلغ وديعة صالح.</string>
+    <string name="unit_archive_action">أرشفة الوحدة</string>
+    <string name="unit_delete_confirm_title">حذف وحدة التسليم؟</string>
+    <string name="unit_delete_confirm_body">سيؤدي هذا إلى إزالة %1$s وجميع الصور المرتبطة وسجلات الخصم نهائياً من هذا الجهاز.</string>
+
+    <string name="room_dialog_title">إضافة غرفة مخصصة</string>
+    <string name="room_field_name">اسم الغرفة</string>
+    <string name="room_field_item">عنصر الفحص الأساسي</string>
+    <string name="room_error_name">أدخل اسم الغرفة.</string>
+    <string name="room_preset_living">غرفة المعيشة</string>
+    <string name="room_preset_kitchen">المطبخ</string>
+    <string name="room_preset_bath">الحمام الرئيسي</string>
+    <string name="room_preset_bedroom">غرفة النوم</string>
+
+    <string name="status_unchanged">بدون تغيير</string>
+    <string name="status_fair_wear">استهلاك عادل</string>
+    <string name="status_tenant_damage">تلف بسبب المستأجر</string>
+    <string name="status_missing">مفقود</string>
+
+    <string name="inspector_title">مفتش فروق الغرف</string>
+    <string name="inspector_curtain_hint">اسحب الستارة أفقياً للمقارنة بين الاستلام (اليسار) والإخلاء (اليمين)</string>
+    <string name="inspector_ghost_label">شفافية الطبقة الشبحية: %1$d%%</string>
+    <string name="inspector_move_in_photo">صورة الاستلام</string>
+    <string name="inspector_move_out_photo">صورة الإخلاء</string>
+    <string name="inspector_photo_attached">تم التحقق من SHA-256</string>
+    <string name="inspector_photo_missing">لا توجد صورة مرفقة</string>
+    <string name="inspector_condition_label">حالة التدقيق</string>
+    <string name="inspector_asset_category">قاعدة إهلاك الأصل</string>
+    <string name="inspector_age_months">عمر الأصل (بالشهور)</string>
+    <string name="inspector_useful_life">فترة الاستخدام: %1$d سنوات (%2$d%% متبقي)</string>
+    <string name="inspector_repair_cost">تكلفة الإصلاح / الاستبدال ($)</string>
+    <string name="inspector_prorated_deduction">الخصم النسبي: %1$s</string>
+    <string name="inspector_notes_label">ملاحظات الحالة</string>
+    <string name="inspector_ai_button">صياغة الفرق الحيادي (AI)</string>
+    <string name="inspector_ai_pro_badge">احترافي</string>
+    <string name="inspector_ai_loading">جاري تحليل زوج الصور...</string>
+    <string name="inspector_ai_offline_note">تم إنشاء المسودة الحتمية بدون إنترنت.</string>
+    <string name="inspector_apply_ai">تطبيق مسودة الذكاء الاصطناعي</string>
+
+    <string name="asset_paint">طلاء داخلي (3 سنوات)</string>
+    <string name="asset_carpet">سجاد وبطانة (5 سنوات)</string>
+    <string name="asset_appliance">أجهزة منزلية (10 سنوات)</string>
+    <string name="asset_fixtures">تركيبات وأجهزة تثبيت (7 سنوات)</string>
+    <string name="asset_cleaning">تنظيف عميق / المفاتيح (بدون نسبة إهلاك)</string>
+
+    <string name="ledger_title">سجل الودائع التأمينية</string>
+    <string name="ledger_itemized_section">الخصومات التفصيلية</string>
+    <string name="ledger_no_deductions">لم يتم تسجيل أي خصومات قابلة للتحصيل على المستأجر. الوديعة بالكامل قابلة للاسترداد.</string>
+    <string name="ledger_signatures_section">توقيعات المعاينة</string>
+    <string name="ledger_landlord_sig">توقيع المالك / المفتش</string>
+    <string name="ledger_tenant_sig">توقيع المستأجر</string>
+    <string name="ledger_signed_at">تم التوقيع في %1$s</string>
+    <string name="ledger_export_section">التقارير والتصدير</string>
+    <string name="ledger_export_saved">تم الحفظ في %1$s</string>
+    <string name="ledger_pro_pdf_hint">يوفر الإصدار الاحترافي تقرير PDF جاهز للمحكمة مع طوابع زمنية وتوقيعات جنبًا إلى جنب.</string>
+
+    <string name="settings_title">الخطة الاحترافية والمزامنة السحابية</string>
+    <string name="settings_pro_active">اشتراك DepositLens Pro مفعل</string>
+    <string name="settings_free_active">الإصدار المجاني بدون إنترنت</string>
+    <string name="settings_plan_monthly">اشتراك شهري — %1$s</string>
+    <string name="settings_plan_yearly">اشتراك سنوي (الأفضل قيمة) — %1$s</string>
+    <string name="settings_plan_lifetime">فتح مدى الحياة — %1$s</string>
+    <string name="settings_restore_purchases">استعادة المشتريات</string>
+    <string name="settings_pro_preview_label">تصحيح / اختبار المعاينة الاحترافية</string>
+    <string name="settings_pro_preview_desc">تبديل ميزات الإصدار الاحترافي محلياً للتحقق دون إنترنت.</string>
+    <string name="settings_sync_section">مزامنة المستأجرين عبر عدة أجهزة</string>
+    <string name="settings_sign_in_google">تسجيل الدخول بواسطة جوجل</string>
+    <string name="settings_sign_out">تسجيل الخروج</string>
+    <string name="settings_sync_now">المزامنة السحابية الآن</string>
+    <string name="settings_signed_in_as">تم تسجيل الدخول باسم %1$s</string>
+    <string name="settings_sync_local_only">وضع عدم الاتصال مفعل. أدوات الفحص الأساسية لا تتطلب حساباً.</string>
+    <string name="settings_dynamic_color">الألوان الديناميكية Material You</string>
+    <string name="settings_dynamic_color_desc">استخدام لوحة ألوان الخلفية بدلاً من Editorial Ink.</string>
+    <string name="settings_privacy_policy">سياسة الخصوصية</string>
+
+    <string name="share_import_title">استيراد صورة المعاينة</string>
+    <string name="share_import_body">تعيين %1$s صور مشتركة إلى خانة الغرفة مع الهاش التلقائي SHA-256 والطابع الزمني.</string>
+    <string name="share_import_slot_in">خانة الاستلام</string>
+    <string name="share_import_slot_out">خانة الإخلاء</string>
+    <string name="share_import_confirm">استيراد إلى الغرفة</string>
+
+    <string name="error_generic">تعذر إتمام الإجراء. يرجى المحاولة مرة أخرى.</string>
+    <string name="pro_locked_message">قم بالترقية إلى DepositLens Pro لفتح صياغة الفروق بالذكاء الاصطناعي، والمزامنة السحابية، وتصدير ملفات PDF للمحكمة.</string>
+</resources>
