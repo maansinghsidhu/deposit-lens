@@ -27,13 +27,13 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.outlined.HelpOutline
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Apartment
 import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.DeleteOutline
 import androidx.compose.material.icons.outlined.Description
 import androidx.compose.material.icons.outlined.ErrorOutline
-import androidx.compose.material.icons.outlined.HelpOutline
 import androidx.compose.material.icons.outlined.PhotoCamera
 import androidx.compose.material.icons.outlined.ReceiptLong
 import androidx.compose.material.icons.outlined.Settings
@@ -408,7 +408,7 @@ private fun TimelineRoomList(
     modifier: Modifier = Modifier,
 ) {
     LazyColumn(
-        modifier = modifier,
+        modifier = modifier.testTag("timeline_room_list"),
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
@@ -659,5 +659,5 @@ fun conditionIcon(condition: AuditCondition) = when (condition) {
     AuditCondition.UNCHANGED -> Icons.Outlined.CheckCircle
     AuditCondition.FAIR_WEAR -> Icons.Outlined.WarningAmber
     AuditCondition.TENANT_DAMAGE -> Icons.Outlined.ErrorOutline
-    AuditCondition.MISSING -> Icons.Outlined.HelpOutline
+    AuditCondition.MISSING -> Icons.AutoMirrored.Outlined.HelpOutline
 }
