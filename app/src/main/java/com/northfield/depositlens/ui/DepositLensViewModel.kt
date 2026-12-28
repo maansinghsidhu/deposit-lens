@@ -498,8 +498,14 @@ class DepositLensViewModel @JvmOverloads constructor(
         }
     }
 
-    fun launchBillingPurchase(activity: Activity, plan: BillingPlan): Boolean =
-        billingRepository.launchPurchase(activity, plan)
+    fun launchBillingPurchase(activity: Activity, plan: BillingPlan): Boolean {
+        val launched = billingRepository.launchPurchase(activity, plan)
+        if (!launched) {
+            statusBannerState.value = billingRepository.statusMessage.value
+                ?: "Play Billing catalog unavailable offline."
+        }
+        return launched
+    }
 
     fun restorePurchases() {
         viewModelScope.launch {

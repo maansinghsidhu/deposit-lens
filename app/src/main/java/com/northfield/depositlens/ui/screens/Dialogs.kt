@@ -23,6 +23,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -48,13 +49,13 @@ fun CreateUnitDialog(
     onCreate: (CreateUnitRequest) -> Unit,
 ) {
     val today = remember { SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date()) }
-    var unitName by remember { mutableStateOf("") }
-    var address by remember { mutableStateOf("") }
-    var tenantName by remember { mutableStateOf("") }
-    var depositText by remember { mutableStateOf("1800") }
-    var moveInDate by remember { mutableStateOf(today) }
-    var moveOutDate by remember { mutableStateOf(today) }
-    var errorMessage by remember { mutableStateOf<String?>(null) }
+    var unitName by rememberSaveable { mutableStateOf("") }
+    var address by rememberSaveable { mutableStateOf("") }
+    var tenantName by rememberSaveable { mutableStateOf("") }
+    var depositText by rememberSaveable { mutableStateOf("1800") }
+    var moveInDate by rememberSaveable { mutableStateOf(today) }
+    var moveOutDate by rememberSaveable { mutableStateOf(today) }
+    var errorMessage by rememberSaveable { mutableStateOf<String?>(null) }
     val nameRequiredError = stringResource(R.string.unit_error_name)
     val depositError = stringResource(R.string.unit_error_deposit)
 
@@ -198,10 +199,11 @@ fun AddRoomDialog(
     onDismiss: () -> Unit,
     onAdd: (String, String, AssetCategory) -> Unit,
 ) {
-    var roomName by remember { mutableStateOf("") }
-    var itemTitle by remember { mutableStateOf("") }
-    var category by remember { mutableStateOf(AssetCategory.PAINT_3YR) }
-    var errorMessage by remember { mutableStateOf<String?>(null) }
+    var roomName by rememberSaveable { mutableStateOf("") }
+    var itemTitle by rememberSaveable { mutableStateOf("") }
+    var categoryName by rememberSaveable { mutableStateOf(AssetCategory.PAINT_3YR.name) }
+    val category = AssetCategory.entries.firstOrNull { it.name == categoryName } ?: AssetCategory.PAINT_3YR
+    var errorMessage by rememberSaveable { mutableStateOf<String?>(null) }
     val nameError = stringResource(R.string.room_error_name)
 
     AlertDialog(
@@ -219,7 +221,7 @@ fun AddRoomDialog(
                     errorMessage = null
                 },
                 onItemTitleChange = { itemTitle = it },
-                onCategoryChange = { category = it },
+                onCategoryChange = { categoryName = it.name },
             )
         },
         confirmButton = {

@@ -1,0 +1,66 @@
+appId: com.northfield.depositlens
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "btn_empty_create_unit"
+- tapOn:
+    id: "btn_empty_create_unit"
+- tapOn:
+    id: "input_unit_name"
+- inputText: "Oakwood 4B"
+- hideKeyboard
+- tapOn:
+    id: "input_unit_deposit"
+- eraseText: 10
+- inputText: "2000"
+- hideKeyboard
+- tapOn:
+    id: "btn_confirm_create_unit"
+- assertVisible:
+    id: "metric_deposit_held"
+- scrollUntilVisible:
+    element:
+      id: "room_card_living_room"
+    direction: DOWN
+- tapOn:
+    id: "room_card_living_room"
+- assertVisible:
+    id: "canvas_split_curtain"
+- swipe:
+    start: "25%, 30%"
+    end: "75%, 30%"
+- takeScreenshot: "02-split-curtain-inspector"
+- scrollUntilVisible:
+    element:
+      id: "chip_condition_tenant_damage"
+    direction: DOWN
+- tapOn:
+    id: "chip_condition_tenant_damage"
+- scrollUntilVisible:
+    element:
+      id: "input_asset_age_months"
+    direction: DOWN
+- tapOn:
+    id: "input_asset_age_months"
+- eraseText: 5
+- inputText: "18"
+- tapOn:
+    id: "input_repair_cost"
+- inputText: "400"
+- scrollUntilVisible:
+    element:
+      id: "input_room_notes"
+    direction: DOWN
+- tapOn:
+    id: "input_room_notes"
+- inputText: "Wall gouge"
+- scrollUntilVisible:
+    element:
+      id: "btn_save_room_audit"
+    direction: DOWN
+- tapOn:
+    id: "btn_save_room_audit"
+- assertVisible:
+    id: "metric_deductions"
+- takeScreenshot: "02-deductions-updated"

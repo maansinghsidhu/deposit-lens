@@ -1,0 +1,100 @@
+appId: com.northfield.depositlens
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "btn_empty_create_unit"
+- tapOn:
+    id: "btn_empty_create_unit"
+- tapOn:
+    id: "input_unit_name"
+- inputText: "Oakwood 4B"
+- hideKeyboard
+- tapOn:
+    id: "input_unit_deposit"
+- eraseText: 10
+- inputText: "2000"
+- hideKeyboard
+- tapOn:
+    id: "btn_confirm_create_unit"
+- assertVisible:
+    id: "btn_open_ledger"
+- tapOn:
+    id: "btn_open_ledger"
+- scrollUntilVisible:
+    element:
+      id: "canvas_landlord_signature"
+    direction: DOWN
+- assertVisible:
+    id: "canvas_landlord_signature"
+- swipe:
+    start: "25%, 45%"
+    end: "70%, 48%"
+- scrollUntilVisible:
+    element:
+      id: "btn_save_landlord_sig"
+    direction: DOWN
+- tapOn:
+    id: "btn_save_landlord_sig"
+- scrollUntilVisible:
+    element:
+      id: "btn_export_csv"
+    direction: DOWN
+- tapOn:
+    id: "btn_export_csv"
+- swipe:
+    start: "50%, 90%"
+    end: "50%, 20%"
+- assertVisible:
+    id: "text_export_saved"
+- assertVisible:
+    id: "btn_close_ledger"
+- takeScreenshot: "03-ledger-signature-export"
+- tapOn:
+    id: "btn_close_ledger"
+- assertVisible:
+    id: "btn_open_settings"
+- tapOn:
+    id: "btn_open_settings"
+- assertVisible:
+    id: "text_tier_badge"
+- scrollUntilVisible:
+    element:
+      id: "switch_pro_preview"
+    direction: DOWN
+- tapOn:
+    id: "switch_pro_preview"
+- takeScreenshot: "03-pro-settings-active"
+- scrollUntilVisible:
+    element:
+      id: "btn_close_settings"
+    direction: DOWN
+- tapOn:
+    id: "btn_close_settings"
+- scrollUntilVisible:
+    element:
+      id: "room_card_living_room"
+    direction: DOWN
+- tapOn:
+    id: "room_card_living_room"
+- scrollUntilVisible:
+    element:
+      id: "btn_ai_delta"
+    direction: DOWN
+- tapOn:
+    id: "btn_ai_delta"
+- scrollUntilVisible:
+    element:
+      id: "btn_apply_ai_draft"
+    direction: DOWN
+- assertVisible:
+    id: "btn_apply_ai_draft"
+- takeScreenshot: "03-ai-delta-draft"
+- tapOn:
+    id: "btn_apply_ai_draft"
+- scrollUntilVisible:
+    element:
+      id: "btn_save_room_audit"
+    direction: DOWN
+- tapOn:
+    id: "btn_save_room_audit"

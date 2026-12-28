@@ -16,6 +16,7 @@ import com.android.billingclient.api.QueryPurchasesParams
 import com.android.billingclient.api.acknowledgePurchase
 import com.android.billingclient.api.queryProductDetails
 import com.android.billingclient.api.queryPurchasesAsync
+import com.northfield.depositlens.BuildConfig
 import com.northfield.depositlens.data.local.PreferencesStore
 import com.northfield.depositlens.domain.AppTier
 import com.northfield.depositlens.domain.BillingPlan
@@ -57,7 +58,8 @@ class BillingRepository(
         hasOwnedInAppState,
         preferencesStore.preferencesFlow,
     ) { subOwned, inAppOwned, prefs ->
-        if (subOwned || inAppOwned || prefs.proPreviewEnabled) AppTier.PRO else AppTier.FREE
+        val debugPreview = BuildConfig.DEBUG && prefs.proPreviewEnabled
+        if (subOwned || inAppOwned || debugPreview) AppTier.PRO else AppTier.FREE
     }.stateIn(scope, SharingStarted.Eagerly, AppTier.FREE)
 
     private val purchasesUpdatedListener = PurchasesUpdatedListener { billingResult, purchases ->

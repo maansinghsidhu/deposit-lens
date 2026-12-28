@@ -35,6 +35,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
+import com.northfield.depositlens.BuildConfig
 import com.northfield.depositlens.R
 import com.northfield.depositlens.data.billing.BillingCatalogItem
 import com.northfield.depositlens.domain.AppTier
@@ -85,13 +86,15 @@ fun SettingsProSyncSheet(
                 Text(stringResource(R.string.settings_restore_purchases))
             }
 
-            ToggleRow(
-                title = stringResource(R.string.settings_pro_preview_label),
-                subtitle = stringResource(R.string.settings_pro_preview_desc),
-                checked = uiState.preferences.proPreviewEnabled,
-                onCheckedChange = viewModel::setProPreviewEnabled,
-                testTagName = "switch_pro_preview",
-            )
+            if (BuildConfig.DEBUG) {
+                ToggleRow(
+                    title = stringResource(R.string.settings_pro_preview_label),
+                    subtitle = stringResource(R.string.settings_pro_preview_desc),
+                    checked = uiState.preferences.proPreviewEnabled,
+                    onCheckedChange = viewModel::setProPreviewEnabled,
+                    testTagName = "switch_pro_preview",
+                )
+            }
 
             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             CloudSyncSection(uiState = uiState, viewModel = viewModel)
