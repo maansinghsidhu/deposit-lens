@@ -45,24 +45,16 @@ appId: com.northfield.depositlens
     id: "input_asset_age_months"
 - eraseText: 5
 - inputText: "18"
-- hideKeyboard
-- scrollUntilVisible:
-    element:
-      id: "input_repair_cost"
-    direction: DOWN
 - tapOn:
     id: "input_repair_cost"
-- eraseText: 5
 - inputText: "400"
-- hideKeyboard
 - scrollUntilVisible:
     element:
       id: "input_room_notes"
     direction: DOWN
 - tapOn:
     id: "input_room_notes"
-- inputText: "Wall gouge near window"
-- hideKeyboard
+- inputText: "Wall gouge"
 - scrollUntilVisible:
     element:
       id: "btn_save_room_audit"

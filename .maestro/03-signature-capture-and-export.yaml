@@ -42,6 +42,10 @@ appId: com.northfield.depositlens
     direction: DOWN
 - tapOn:
     id: "btn_export_csv"
+- scrollUntilVisible:
+    element:
+      id: "text_export_saved"
+    direction: DOWN
 - assertVisible:
     id: "text_export_saved"
 - takeScreenshot: "03-ledger-signature-export"
