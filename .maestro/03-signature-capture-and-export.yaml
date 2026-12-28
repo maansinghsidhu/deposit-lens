@@ -44,12 +44,16 @@ appId: com.northfield.depositlens
     id: "btn_export_csv"
 - swipe:
     start: "50%, 90%"
-    end: "50%, 50%"
+    end: "50%, 20%"
 - assertVisible:
     id: "text_export_saved"
+- assertVisible:
+    id: "btn_close_ledger"
 - takeScreenshot: "03-ledger-signature-export"
 - tapOn:
     id: "btn_close_ledger"
+- assertVisible:
+    id: "btn_open_settings"
 - tapOn:
     id: "btn_open_settings"
 - assertVisible:
